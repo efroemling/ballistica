@@ -3229,7 +3229,12 @@ class AssetSubsystem(AppSubsystem):
         plus = _babase.app.plus
         if plus is None:
             return None
-        return plus.cloud.get_host_cas_blobs_root()
+        # (plus may be untyped in builds without it -- e.g. the
+        # base-featureset spinoff test -- so pin the expected type here
+        # to satisfy mypy's return-Any check, as with the node-url
+        # getters below.)
+        root: str | None = plus.cloud.get_host_cas_blobs_root()
+        return root
 
     async def _link_blobs_from_host(
         self,
@@ -3249,7 +3254,7 @@ class AssetSubsystem(AppSubsystem):
         plus = _babase.app.plus
         assert plus is not None
         try:
-            missing = set(
+            missing: set[str] = set(
                 await self._run_in_pool(
                     plus.cloud.ensure_host_cas_blobs,
                     dict(to_fetch),

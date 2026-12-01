@@ -1,10 +1,21 @@
-### 1.8.11 (build 23101, api 9, 2026-11-30)
+### 1.8.11 (build 23102, api 9, 2026-11-30)
 - At small ui-scale, doc-ui window titles now grow to fill the space
   between the toolbar's meters (sized for the full toolbar, so they
   don't change as toolbar configurations do), and they are a bit
   brighter than before.
 - Nudged the toolbar's tickets meter a bit left so the gap between the
   top-left and top-right toolbar groups is centered on the screen.
+- Android (Google Play) builds now ask for ad consent where the law
+  requires it (EEA/UK etc.) using Google's consent forms, and the
+  Advanced settings window gains an 'Ad Privacy Options' button in
+  regions where players can review or change those choices (including
+  US states with privacy laws).
+- Full-screen ads on Android are now kept below the status bar, so their
+  close buttons can no longer end up hidden under it.
+- Stuck full-screen ads on Android can no longer leave the game looking
+  frozen: Back closes an ad once it has been up 30 seconds (45 for
+  rewarded ads), and an ad that has been up far too long is closed
+  automatically.
 
 ### 1.8.10 (build 23098, api 9, 2026-11-24)
 - Fixed an error (and no cheer sound) when a tournament result message
