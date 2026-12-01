@@ -1,4 +1,4 @@
-### 1.8.11 (build 23102, api 9, 2026-11-30)
+### 1.8.11 (build 23103, api 9, 2026-12-01)
 - At small ui-scale, doc-ui window titles now grow to fill the space
   between the toolbar's meters (sized for the full toolbar, so they
   don't change as toolbar configurations do), and they are a bit
@@ -10,8 +10,6 @@
   Advanced settings window gains an 'Ad Privacy Options' button in
   regions where players can review or change those choices (including
   US states with privacy laws).
-- Full-screen ads on Android are now kept below the status bar, so their
-  close buttons can no longer end up hidden under it.
 - Stuck full-screen ads on Android can no longer leave the game looking
   frozen: Back closes an ad once it has been up 30 seconds (45 for
   rewarded ads), and an ad that has been up far too long is closed
