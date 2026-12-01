@@ -462,6 +462,11 @@ def upper() -> None:
 def efrocache_update() -> None:
     """Build & push files to efrocache for public access."""
     from efrotools.efrocachepublish import update_cache
+    from batools.prefabflags import check_prefab_build_flags
+
+    # Public prefab binaries and plus libs must never carry private
+    # build flags; check them before anything uploads.
+    check_prefab_build_flags()
 
     makefile_dirs = ['', 'src/assets', 'src/resources', 'src/codegen']
     update_cache(makefile_dirs)

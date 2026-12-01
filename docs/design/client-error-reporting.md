@@ -1,6 +1,6 @@
 # Client Error Reporting
 
-**Description:** How game clients tell us something went wrong — the live fatal-error reporter, next-launch native crash reports, and triggered-window log reports — which one catches what, and how to read each.
+**Description:** How game clients tell us something went wrong — fatal-error and unclean-shutdown reports, native crash reports, log reports and Crashlytics — which one catches what, and how to read each.
 
 A client has three separate ways to report a problem. They are separate
 on purpose: each runs in a different state of the process, and what is

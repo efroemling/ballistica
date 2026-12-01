@@ -180,6 +180,17 @@ MESSAGES: list[Message] = [
         doc='Ad view finished; report network and whether it actually played.',
     ),
     Message(
+        name='AdPrivacyOptionsRequired',
+        direction=Dir.JAVA_TO_NATIVE,
+        fields=[Field('required', BOOL)],
+        doc=(
+            'Whether the ad consent SDK (Google UMP) says users must be'
+            ' able to revisit their ad privacy choices (true in regions'
+            ' with consent rules, e.g. the EEA). Sent after every consent'
+            ' info update; drives the Advanced settings privacy row.'
+        ),
+    ),
+    Message(
         name='DisplayUrlString',
         direction=Dir.JAVA_TO_NATIVE,
         fields=[Field('url', STR)],
@@ -553,6 +564,14 @@ MESSAGES: list[Message] = [
         direction=Dir.NATIVE_TO_JAVA,
         fields=[Field('purpose', STR)],
         doc='Show an ad with the given purpose tag.',
+    ),
+    Message(
+        name='ShowAdPrivacyOptions',
+        direction=Dir.NATIVE_TO_JAVA,
+        doc=(
+            "Show the ad consent SDK's privacy options form, where users"
+            ' can change their ad consent choices.'
+        ),
     ),
     Message(
         name='FatalErrorMessage',

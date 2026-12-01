@@ -143,7 +143,9 @@ void AppPlatformApple::LoginAdapterBackEndActiveChange(
 }
 
 auto AppPlatformApple::SupportsOpenDirExternally() -> bool {
-#if BA_XCODE_BUILD && BA_PLATFORM_MACOS
+#if BA_XCODE_BUILD && (BA_PLATFORM_MACOS || BA_PLATFORM_IOS)
+  // iOS shows dirs in the Files app (which only reaches our Documents
+  // dir; anything else falls back to a screen message with the path).
   return true;
 #else
   return AppPlatform::SupportsOpenDirExternally();
@@ -153,6 +155,8 @@ auto AppPlatformApple::SupportsOpenDirExternally() -> bool {
 void AppPlatformApple::OpenDirExternally(const std::string& path) {
 #if BA_PLATFORM_MACOS && BA_XCODE_BUILD
   BallisticaKit::CocoaFromCpp::openDirExternally(path);
+#elif BA_PLATFORM_IOS && BA_XCODE_BUILD
+  BallisticaKit::UIKitFromCpp::openDirExternally(path);
 #else
   AppPlatform::OpenDirExternally(path);
 #endif

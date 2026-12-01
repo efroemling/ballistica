@@ -1,7 +1,7 @@
 # Released under the MIT License. See LICENSE for details.
 #
 # Auto-generated; do not edit by hand.
-"""Asset-package wrapper for ``a-0.baclassicassets.261125`` (bascenev1).
+"""Asset-package wrapper for ``a-0.baclassicassets.261130`` (bascenev1).
 
 All assets for classic bombsquad that have no narrower home. Character bodies
 live in BaClassicCharacterAssets, map geometry in BaClassicMapAssets, and the
@@ -9,7 +9,7 @@ names/icons/previews menus and the store present in BaClassicCatalogAssets.
 """
 
 # ba_meta require api 9
-# ba_meta require asset-package 1418
+# ba_meta require asset-package 1591
 
 # pylint: disable=useless-suppression
 # pylint: disable=too-many-lines
@@ -23,8 +23,8 @@ from bascenev1._assetref import AssetGroup
 
 from babase import LangStrDir
 
-# a-0.baclassicassets.261125
-_ASSET_PACKAGE = ApverNum(1418)
+# a-0.baclassicassets.261130
+_ASSET_PACKAGE = ApverNum(1591)
 
 if TYPE_CHECKING:
     import datetime
@@ -7056,6 +7056,16 @@ if TYPE_CHECKING:
 
         #: ::
         #:
+        #:     Button in the advanced settings that opens a form where the
+        #:     player can review and change their choices about how their data
+        #:     is used for advertising. Only shown in regions whose privacy laws
+        #:     require it.
+        #:
+        #:     English: "Ad Privacy Options"
+        ad_privacy_options: LangStr
+
+        #: ::
+        #:
         #:     Checkbox label in Advanced settings letting the game use very
         #:     wide or very tall screen shapes instead of limiting them.
         #:
@@ -10046,8 +10056,8 @@ if TYPE_CHECKING:
     #: in source.
     meshes: MeshesGroup
 
-    #: The ``strings`` group - 1040 strings (``account``, ``achievements``,
-    #: ``app_invite``, ``controls``, ``coop``, and 1035 more). Full list in
+    #: The ``strings`` group - 1041 strings (``account``, ``achievements``,
+    #: ``app_invite``, ``controls``, ``coop``, and 1036 more). Full list in
     #: source.
     strings: StringsGroup
 
@@ -11112,6 +11122,7 @@ _TREE = {
         },
         'settings': {
             'advanced': {
+                'ad_privacy_options': (),
                 'allow_extreme_aspect_ratios': (),
                 'allow_extreme_aspect_ratios_description': (),
                 'always_use_internal_keyboard': (),

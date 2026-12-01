@@ -74,8 +74,8 @@ auto AppPlatform::GetPublicDeviceUUID() -> std::string {
     // We used to plug version in directly here, but that caused uuids to
     // shuffle too rapidly during periods of rapid development. This
     // keeps it more constant.
-    // __last_rand_uuid_component_shuffle_date__ 2026 6 4
-    auto rand_uuid_component{"H9LO1SDAUKRGJDX0Y4VZAXWV0F4T2Y1A"};
+    // __last_rand_uuid_component_shuffle_date__ 2026 12 1
+    auto rand_uuid_component{"9QKH91Z2BFWJQVC6YFBI7VEIH65I3282"};
 
     inputs.emplace_back(rand_uuid_component);
     auto gil{Python::ScopedInterpreterLock()};
@@ -314,6 +314,13 @@ auto AppPlatform::SupportsOpenDirExternally() -> bool { return false; }
 void AppPlatform::OpenDirExternally(const std::string& path) {
   g_core->logging->Log(LogName::kBa, LogLevel::kError,
                        "OpenDirExternally() unimplemented");
+}
+
+auto AppPlatform::AdPrivacyOptionsRequired() -> bool { return false; }
+
+void AppPlatform::ShowAdPrivacyOptions() {
+  g_core->logging->Log(LogName::kBa, LogLevel::kError,
+                       "ShowAdPrivacyOptions() unimplemented");
 }
 
 void AppPlatform::OpenFileExternally(const std::string& path) {

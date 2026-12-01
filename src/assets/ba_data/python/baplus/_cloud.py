@@ -222,6 +222,36 @@ class CloudSubsystem(babase.AppSubsystem):
         """
         return None
 
+    def get_host_cas_blobs_root(self) -> str | None:
+        """A CAS root our pinned transport host fills on request, if any.
+
+        Set only when the host that launched us (basn, beef) pinned our
+        transport to itself and offered to provide blobs in a shared
+        root (see :class:`bacommon.cloud.CasBlobsEnsureMessage`): the
+        asset-download path then asks it for blobs and links to them
+        there instead of downloading. Callable from any thread.
+
+        :meta private:
+        """
+        return None
+
+    def ensure_host_cas_blobs(
+        self, blobs: dict[str, int], token: str
+    ) -> list[str]:
+        """Have our pinned host place blobs in its shared CAS root.
+
+        ``blobs`` maps hash to expected size; ``token`` is the package's
+        encoded download token (as ``/casblob`` requests send it).
+        Returns the hashes the host could not provide. Blocking; call
+        from a background thread, and only when
+        :meth:`get_host_cas_blobs_root` returns a root.
+
+        :meta private:
+        """
+        raise NotImplementedError(
+            'Cloud functionality is not present in this build.'
+        )
+
     def get_connected_node_address(self) -> str | None:
         """Return the IP our connected basn node's host resolved to.
 

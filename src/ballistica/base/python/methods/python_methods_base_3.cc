@@ -2035,6 +2035,56 @@ static PyMethodDef PyNativeReviewRequestSupportedDef = {
     ":meta private:",
 };
 
+// ---------------------- ad_privacy_options_required --------------------------
+
+static auto PyAdPrivacyOptionsRequired(PyObject* self) -> PyObject* {
+  BA_PYTHON_TRY;
+  if (g_base->platform->AdPrivacyOptionsRequired()) {
+    Py_RETURN_TRUE;
+  }
+  Py_RETURN_FALSE;
+  BA_PYTHON_CATCH;
+}
+
+static PyMethodDef PyAdPrivacyOptionsRequiredDef = {
+    "ad_privacy_options_required",            // name
+    (PyCFunction)PyAdPrivacyOptionsRequired,  // method
+    METH_NOARGS,                              // flags
+
+    "ad_privacy_options_required() -> bool\n"
+    "\n"
+    "Return whether to offer a way to revisit ad privacy choices.\n"
+    "\n"
+    "True only where an ad consent SDK says the user's region requires\n"
+    "it (the EEA, for example). Can turn true a moment after launch,\n"
+    "once the SDK has checked in.\n"
+    "\n"
+    ":meta private:",
+};
+
+// ------------------------ show_ad_privacy_options ----------------------------
+
+static auto PyShowAdPrivacyOptions(PyObject* self) -> PyObject* {
+  BA_PYTHON_TRY;
+  g_base->platform->ShowAdPrivacyOptions();
+  Py_RETURN_NONE;
+  BA_PYTHON_CATCH;
+}
+
+static PyMethodDef PyShowAdPrivacyOptionsDef = {
+    "show_ad_privacy_options",            // name
+    (PyCFunction)PyShowAdPrivacyOptions,  // method
+    METH_NOARGS,                          // flags
+
+    "show_ad_privacy_options() -> None\n"
+    "\n"
+    "Show the ad consent SDK's privacy options form.\n"
+    "\n"
+    "Only call this when ad_privacy_options_required() returns True.\n"
+    "\n"
+    ":meta private:",
+};
+
 // ------------------------ device_haptics_supported ---------------------------
 
 static auto PyDeviceHapticsSupported(PyObject* self) -> PyObject* {
@@ -3108,6 +3158,8 @@ auto PythonMoethodsBase3::GetMethods() -> std::vector<PyMethodDef> {
       PyUsingGooglePlayGameServicesDef,
       PyUsingGameCenterDef,
       PyNativeReviewRequestSupportedDef,
+      PyAdPrivacyOptionsRequiredDef,
+      PyShowAdPrivacyOptionsDef,
       PyDeviceHapticsSupportedDef,
       PyNativeReviewRequestDef,
       PyTempTestingDef,

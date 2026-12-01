@@ -21,6 +21,7 @@ functionality from here and reexpose it in a more focused way.
 
 import _babase
 from _babase import (
+    ad_privacy_options_required,
     add_clean_frame_callback,
     allows_ticket_sales,
     android_get_external_files_dir,
@@ -117,6 +118,7 @@ from _babase import (
     set_account_sign_in_state,
     set_ui_scale,
     shorten_name_text,
+    show_ad_privacy_options,
     show_progress_bar,
     split_text_into_lines,
     shutdown_suppress_begin,
@@ -312,6 +314,7 @@ __all__ = [
     'AccountV2Subsystem',
     'ActivityNotFoundError',
     'ActorNotFoundError',
+    'ad_privacy_options_required',
     'allows_ticket_sales',
     'add_clean_frame_callback',
     'AnalyticsSubsystem',
@@ -510,6 +513,7 @@ __all__ = [
     'set_account_sign_in_state',
     'set_ui_scale',
     'shorten_name_text',
+    'show_ad_privacy_options',
     'show_progress_bar',
     'split_text_into_lines',
     'shutdown_suppress_begin',

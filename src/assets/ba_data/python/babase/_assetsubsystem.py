@@ -3171,6 +3171,16 @@ class AssetSubsystem(AppSubsystem):
         self._acquire_pending.discard(pkg.apvernum)
         self._emit_progress()
 
+        # A pinned host (basn, beef) that keeps a shared CAS root
+        # provides our blobs there instead: one request, then we link to
+        # them rather than downloading a copy of our own.
+        host_root = self._host_cas_blobs_root()
+        if host_root is not None:
+            await self._link_blobs_from_host(
+                pkg, host_root, token_header, to_fetch, trace
+            )
+            return
+
         # gather() surfaces only the first failure to our caller;
         # sibling fetches failing after that get consumed *inside*
         # gather with tracebacks (and thus ref cycles) intact. So
@@ -3212,6 +3222,91 @@ class AssetSubsystem(AppSubsystem):
             self._emit_progress()
 
         await asyncio.gather(*[_fetch(h, s) for h, s in to_fetch])
+
+    @staticmethod
+    def _host_cas_blobs_root() -> str | None:
+        """Shared CAS root a pinned transport host fills for us, if any."""
+        plus = _babase.app.plus
+        if plus is None:
+            return None
+        return plus.cloud.get_host_cas_blobs_root()
+
+    async def _link_blobs_from_host(
+        self,
+        pkg: _PkgManifests,
+        host_root: str,
+        token_header: str,
+        to_fetch: list[tuple[str, int]],
+        trace: ResolveTrace | None,
+    ) -> None:
+        """Have our pinned host provide blobs; link to them in its root.
+
+        The host places each blob in its shared root (and keeps it there
+        while our session lives); we symlink our writable-cache entry to
+        it, so the bytes exist once per host rather than once per
+        instance. Our cache GC only ever removes the links.
+        """
+        plus = _babase.app.plus
+        assert plus is not None
+        try:
+            missing = set(
+                await self._run_in_pool(
+                    plus.cloud.ensure_host_cas_blobs,
+                    dict(to_fetch),
+                    token_header,
+                )
+            )
+        except Exception:
+            # Un-claim so a later resolve retries (see _fetch_blobs).
+            self._fetch_claimed.difference_update(h for h, _s in to_fetch)
+            raise
+
+        failed: list[str] = []
+        for h, s in to_fetch:
+            ok = h not in missing and await self._run_in_pool(
+                self._link_host_blob, host_root, h, s
+            )
+            if not ok:
+                failed.append(h)
+                self._fetch_claimed.discard(h)
+                continue
+            self._progress.blobs_done += 1
+            self._progress.bytes_done += s
+            self._emit_progress()
+        if trace is not None:
+            trace.phase = 'linked host blobs'
+        if failed:
+            raise AssetResolveError(
+                f'{pkg.apvernum}: pinned host could not provide'
+                f' {len(failed)} of {len(to_fetch)} blob(s)'
+                f' (first: {failed[0]}).'
+            )
+
+    def _link_host_blob(self, host_root: str, filehash: str, size: int) -> bool:
+        """Link our writable-cache entry to a blob in the host's root.
+
+        Off-thread. False if the host's copy isn't there at the size we
+        expect. Atomic (link to a temp name, then rename over).
+        """
+        target = assetcas.cas_blob_path(host_root, filehash)
+        try:
+            if os.path.getsize(target) != size:
+                return False
+        except OSError:
+            return False
+        dest = self._writable_blob_path(filehash)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        tmp = f'{dest}.lnk{random.randrange(1 << 30)}'
+        try:
+            os.symlink(target, tmp)
+            os.replace(tmp, dest)
+        except OSError:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            return False
+        return True
 
     def _resolve_tier1(
         self,

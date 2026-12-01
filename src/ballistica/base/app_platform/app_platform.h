@@ -145,6 +145,14 @@ class AppPlatform {
   /// Open a directory using the system default method (Finder, etc.)
   virtual void OpenDirExternally(const std::string& path);
 
+  /// Should we offer a way to revisit ad privacy (consent) choices? True
+  /// only where an ad consent SDK says the user's region requires it.
+  /// Any thread.
+  virtual auto AdPrivacyOptionsRequired() -> bool;
+
+  /// Show the ad consent SDK's privacy options form.
+  virtual void ShowAdPrivacyOptions();
+
   /// Open a file using the system default method (in another app, etc.)
   virtual void OpenFileExternally(const std::string& path);
 
