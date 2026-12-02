@@ -116,7 +116,6 @@ def pcommand_main(globs: dict[str, Any]) -> None:
 
 def get_args() -> list[str]:
     """Return the args for the current pcommand."""
-    # pylint: disable=unsubscriptable-object, not-an-iterable
     if not _g_batch_server_mode:
         return sys.argv[2:]
 

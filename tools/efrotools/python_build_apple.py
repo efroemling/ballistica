@@ -79,9 +79,9 @@ MPDECIMAL_VER = '4.0.0-2'
 ZSTD_VER = '1.5.7-1'
 
 # Deployment targets.
-MACOS_MIN = '11.0'
-IOS_MIN = '13.0'
-TVOS_MIN = '12.0'
+MACOS_MIN = '15.0'
+IOS_MIN = '18.0'
+TVOS_MIN = '18.0'
 VISIONOS_MIN = '2.0'
 
 # ---------------------------------------------------------------------------

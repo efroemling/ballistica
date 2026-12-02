@@ -89,7 +89,19 @@ class MetadataSubsystem:
         self._scan_cache_path = os.path.join(
             env.cache_directory, 'metascan.json'
         )
-        self._scan_cache_frozen_salt = f'build {env.engine_build_number}'
+        # The salt identifies the install, which the build number alone
+        # doesn't: a dev reinstall of the same build restamps every
+        # file's mtime (iOS stamps them all with the install time), and
+        # a cache from the previous install then looks like caching is
+        # broken. The app dir's path and mtime change with each install
+        # (but stay put in flatpak/nix, whose mtimes are frozen anyway).
+        salt = f'build {env.engine_build_number}'
+        if appdir is not None:
+            try:
+                salt += f' {appdir} {os.stat(appdir).st_mtime_ns}'
+            except OSError:
+                pass
+        self._scan_cache_frozen_salt = salt
         if appdir is not None:
             self._scan_seed_path = os.path.join(
                 os.path.dirname(appdir), 'metascan_seed.json'

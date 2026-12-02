@@ -614,7 +614,7 @@ def test_ioattrs() -> None:
 
     # Both attrs are default; should get stripped out.
     obj3 = _TestClass3()
-    assert dataclass_to_dict(obj3) == {}
+    assert not dataclass_to_dict(obj3)
 
     # Both attrs are non-default vals; should remain in output.
     obj3 = _TestClass3(dval={'foo': 'bar'}, ival=124)
@@ -1214,7 +1214,7 @@ def test_soft_default() -> None:
     class _TestClassC:
         ival: Annotated[int, IOAttrs(store_default=False)] = 0
 
-    assert dataclass_to_dict(_TestClassC()) == {}
+    assert not dataclass_to_dict(_TestClassC())
 
     # This should fail since store_default would be meaningless without
     # any source for the default value.
@@ -1231,7 +1231,7 @@ def test_soft_default() -> None:
     class _TestClassC3:
         ival: Annotated[int, IOAttrs(store_default=False, soft_default=0)]
 
-    assert dataclass_to_dict(_TestClassC3(0)) == {}
+    assert not dataclass_to_dict(_TestClassC3(0))
 
     @ioprepped
     @dataclass
@@ -1240,7 +1240,7 @@ def test_soft_default() -> None:
             int, IOAttrs(store_default=False, soft_default_factory=lambda: 0)
         ]
 
-    assert dataclass_to_dict(_TestClassC3b(0)) == {}
+    assert not dataclass_to_dict(_TestClassC3b(0))
 
     # We disallow passing a few mutable types as soft_defaults just as
     # dataclass does with regular defaults.
@@ -1337,7 +1337,7 @@ def test_soft_default() -> None:
     # omit values from output and what to recreate missing values as.
     orig = _TestClassE8(ival=1)
     todict = dataclass_to_dict(orig)
-    assert todict == {}
+    assert not todict
     assert dataclass_from_dict(_TestClassE8, todict) == orig
 
     # Instantiate with the dataclass default and it should still get

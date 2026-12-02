@@ -149,9 +149,7 @@ class LoggerControlConfig:
         # Return True if we contain any nonexistent loggers. Even if
         # we wouldn't change their level, the fact that we'd create
         # them still counts as a difference.
-        if any(
-            logname not in existinglognames for logname in self.levels.keys()
-        ):
+        if any(logname not in existinglognames for logname in self.levels):
             return True
 
         # Now go through all existing loggers and return True if we

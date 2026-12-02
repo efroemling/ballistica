@@ -694,7 +694,6 @@ class DeadlockWatcher:
     ) -> None:
         from efro.util import caller_source_location
 
-        # pylint: disable=not-context-manager
         cls = type(self)
         if cls.watchers_lock is None or cls.watchers is None:
             _get_logger().error(
@@ -771,8 +770,6 @@ class DeadlockWatcher:
 
     @classmethod
     def _deadlock_watcher_thread_main(cls, use_logs: bool) -> None:
-        # pylint: disable=not-context-manager
-        # pylint: disable=not-an-iterable
         from tempfile import TemporaryDirectory
 
         assert cls.watchers_lock is not None and cls.watchers is not None

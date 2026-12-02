@@ -50,7 +50,9 @@ appletvsimulator.x86_64, xros.arm64, xrsimulator.arm64
   `_build_zstd`); `LIBZSTD_CFLAGS/LIBS` passed to configure;
   `_check_zstd_in_libpython` fail-loud check per slice; `pybuild.py` `_zstd`
   enable now unconditional
-- Deployment targets: macOS 11.0, iOS 13.0, tvOS 12.0, visionOS 2.0
+- Deployment targets: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0
+  (matching the app's own minimums; the shipped xcframework picks these
+  up at its next rebuild — older-built slices link fine meanwhile)
 
 ## Build approach
 

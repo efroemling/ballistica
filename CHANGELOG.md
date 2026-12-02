@@ -1,4 +1,4 @@
-### 1.8.11 (build 23103, api 9, 2026-12-01)
+### 1.8.11 (build 23104, api 9, 2026-12-01)
 - At small ui-scale, doc-ui window titles now grow to fill the space
   between the toolbar's meters (sized for the full toolbar, so they
   don't change as toolbar configurations do), and they are a bit
@@ -14,6 +14,9 @@
   frozen: Back closes an ad once it has been up 30 seconds (45 for
   rewarded ads), and an ad that has been up far too long is closed
   automatically.
+- Fixed a crash some Android (Google Play) devices hit at launch in
+  builds 23102-23103: the ad consent check now starts after the game's
+  window is up instead of while it is being created.
 
 ### 1.8.10 (build 23098, api 9, 2026-11-24)
 - Fixed an error (and no cheer sound) when a tournament result message

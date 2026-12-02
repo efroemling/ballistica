@@ -59,9 +59,9 @@ STATE_SUBDIR = Path('build') / 'openal-apple'
 
 # Deployment-target minimums -- kept in sync with the libpython Apple build
 # (tools/efrotools/python_build_apple.py).
-MACOS_MIN = '11.0'
-IOS_MIN = '13.0'
-TVOS_MIN = '12.0'
+MACOS_MIN = '15.0'
+IOS_MIN = '18.0'
+TVOS_MIN = '18.0'
 VISIONOS_MIN = '2.0'
 
 
