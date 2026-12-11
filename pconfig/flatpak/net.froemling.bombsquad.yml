@@ -35,9 +35,8 @@ sdk-extensions:
 modules:
   # rsync is not in the SDK, and the build system requires it: pcommand
   # checkenv insists on it, cleaned out of the finished app.
-  # Listed first because it never changes: flatpak-builder rebuilds
-  # every module after one that does (python-build-env, on any lock
-  # bump).
+  # Not required for downloading anything in sandbox
+  # but for copying files with timestamps.
   - name: rsync
     buildsystem: autotools
     config-opts:
@@ -45,8 +44,8 @@ modules:
       - --disable-locale
     sources:
       - type: archive
-        url: https://download.samba.org/pub/rsync/src/rsync-3.5.1.tar.gz
-        sha256: c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef
+        url: https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz
+        sha256: a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8
     cleanup:
       - "*"
 
