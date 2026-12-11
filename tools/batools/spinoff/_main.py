@@ -335,7 +335,7 @@ def _do_featureset_copy() -> None:
     # variations/etc.
     fsets = {f.name: f for f in FeatureSet.get_all_for_project('.')}
     if src not in fsets:
-        raise CleanError('src feature-set {src} not found.')
+        raise CleanError(f'src feature-set {src} not found.')
     srcfs = fsets[src]
     # Just go with defaults for dst. Note that this means any custom
     # title forms in src's config script will get filtered to be setting
