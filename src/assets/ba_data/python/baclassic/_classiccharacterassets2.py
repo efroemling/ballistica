@@ -1,7 +1,8 @@
 # Released under the MIT License. See LICENSE for details.
 #
 # Auto-generated; do not edit by hand.
-"""Asset-package wrapper for ``a-0.baclassiccharacterassets2.261118`` (bauiv1).
+"""Asset-package wrapper for ``a-0.baclassiccharacterassets2.261118``
+(bascenev1).
 
 Classic characters whose sources are not intended to go public: each a whole
 character (body textures and color masks, body part meshes, voice sounds, icon
@@ -22,7 +23,7 @@ from typing import TYPE_CHECKING
 
 from bacommon.assetpackage import ApverNum
 
-from bauiv1._assetref import AssetGroup, CharacterGroup
+from bascenev1 import AssetGroup, CharacterGroup
 
 from babase import LangStrDir
 
@@ -30,7 +31,7 @@ from babase import LangStrDir
 _ASSET_PACKAGE = ApverNum(1231)
 
 if TYPE_CHECKING:
-    from bauiv1._assetref import (
+    from bascenev1 import (
         CharacterHandle,
         MeshHandle,
         SoundHandle,
@@ -182,9 +183,36 @@ _CHARACTERS = {
     'characters': {
         'taobao_mascot': (
             (
-                '{"b":{"tx":{"a":1231,"n":"textures/ali_icon"},'
-                '"cm":{"a":1231,"n":"textures/ali_icon_color_mask"},'
-                '"cl":[1.0,0.5,0.0],"hl":[1.0,1.0,1.0]}}'
+                '{"b":{"ct":{"a":1231,"n":"textures/ali_color"},'
+                '"cm":{"a":1231,"n":"textures/ali_color_mask"},'
+                '"mh":{"a":1231,"n":"meshes/ali_head"},'
+                '"mt":{"a":1231,"n":"meshes/ali_torso"},'
+                '"mua":{"a":1231,"n":"meshes/ali_upper_arm"},'
+                '"mul":{"a":1231,"n":"meshes/ali_upper_leg"},'
+                '"mll":{"a":1231,"n":"meshes/ali_lower_leg"},'
+                '"mto":{"a":1231,"n":"meshes/ali_toes"},'
+                '"mfa":{"a":1231,"n":"meshes/ali_fore_arm"},'
+                '"mhn":{"a":1231,"n":"meshes/ali_hand"},'
+                '"sj":[{"a":1231,"n":"audio/ali1"},{"a":1231,'
+                '"n":"audio/ali2"},{"a":1231,"n":"audio/ali3"},'
+                '{"a":1231,"n":"audio/ali4"}],"sa":[{"a":1231,'
+                '"n":"audio/ali1"},{"a":1231,"n":"audio/ali2"},'
+                '{"a":1231,"n":"audio/ali3"},{"a":1231,'
+                '"n":"audio/ali4"}],"si":[{"a":1231,'
+                '"n":"audio/ali_hit1"},{"a":1231,"n":"audio/ali_hit2"}],'
+                '"sd":[{"a":1231,"n":"audio/ali_death"}],'
+                '"sp":[{"a":1231,"n":"audio/ali1"},{"a":1231,'
+                '"n":"audio/ali2"},{"a":1231,"n":"audio/ali3"},'
+                '{"a":1231,"n":"audio/ali4"}],"sf":[{"a":1231,'
+                '"n":"audio/ali_fall"}],"cl":[1.0,0.5,0.0],"hl":[1.0,1.0,'
+                '1.0],"tr":0.11,"so":[0.03,-0.05,0.0],"le":"n","re":"n",'
+                '"rs":0.25}}'
+            ),
+            (
+                '{"j":"{\\"b\\":{\\"tx\\":{\\"a\\":1231,'
+                '\\"n\\":\\"textures/ali_icon\\"},\\"cm\\":{\\"a\\":1231,'
+                '\\"n\\":\\"textures/ali_icon_color_mask\\"},\\"cl\\":[1.0,'
+                '0.5,0.0],\\"hl\\":[1.0,1.0,1.0]}}","_t":"ci"}'
             ),
             'strings/characters/taobao_mascot',
         ),

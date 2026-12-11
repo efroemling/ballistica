@@ -10,7 +10,7 @@ from enum import Enum
 from typing import TYPE_CHECKING, override
 
 import bascenev1 as bs
-from bascenev1 import _classicassets
+from bascenev1lib import _classicassets
 
 from bascenev1lib.actor.flag import Flag
 from bascenev1lib.actor.playerspaz import PlayerSpaz

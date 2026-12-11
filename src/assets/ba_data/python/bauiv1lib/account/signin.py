@@ -3,7 +3,7 @@
 """UI functionality related to accounts."""
 
 import bauiv1 as bui
-from bauiv1 import _classicassets
+from bauiv1lib import _classicassets
 
 
 def show_sign_in_prompt(origin_widget: bui.Widget | None = None) -> None:

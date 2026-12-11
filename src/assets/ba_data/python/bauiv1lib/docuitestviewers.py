@@ -380,16 +380,14 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
     """A Looks case: game objects drawn as the game draws them.
 
     Values come from the game's own (``bomb.py``, ``powerupbox.py``,
-    the spaz node); cube maps come from the scene wrapper, the only
-    one carrying them.
+    the spaz node).
     """
     # pylint: disable=too-many-return-statements
-    from bauiv1 import _classicassets, _classiccharacterassets
-    from bascenev1 import _classicassets as _sceneassets
+    from bauiv1lib import _classicassets
+    from bauiv1lib import _classiccharacterassets
 
     meshes = _classicassets.meshes
     tex = _classicassets.textures
-    cubes = _sceneassets.textures
     chars = _classiccharacterassets
 
     def _zoe(
@@ -405,7 +403,7 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
             tint_texture=chars.textures.zoe_color_mask,
             tint_color=(0.2, 0.4, 1.0),
             tint2_color=tint2_color,
-            reflection=cubes.reflection_char,
+            reflection=tex.reflection_char,
             reflection_scale=(0.1, 0.1, 0.1),
             position=position,
             transparent=transparent,
@@ -416,27 +414,27 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
         bdep.MeshViewerEntry(
             mesh=meshes.bomb,
             texture=tex.bomb_color,
-            reflection=cubes.reflection_sharper,
+            reflection=tex.reflection_sharper,
             reflection_scale=(1.8, 1.8, 1.8),
             position=(-1.6, 0.0, 0.0),
         ),
         bdep.MeshViewerEntry(
             mesh=meshes.impact_bomb,
             texture=tex.impact_bomb_color,
-            reflection=cubes.reflection_powerup,
+            reflection=tex.reflection_powerup,
             reflection_scale=(1.5, 1.5, 1.5),
             position=(-0.5, 0.0, 0.0),
         ),
         bdep.MeshViewerEntry(
             mesh=meshes.land_mine,
             texture=tex.land_mine,
-            reflection=cubes.reflection_powerup,
+            reflection=tex.reflection_powerup,
             position=(0.6, -0.3, 0.0),
         ),
         bdep.MeshViewerEntry(
             mesh=meshes.tnt,
             texture=tex.tnt,
-            reflection=cubes.reflection_soft,
+            reflection=tex.reflection_soft,
             reflection_scale=(0.23, 0.23, 0.23),
             position=(1.7, 0.0, 0.0),
         ),
@@ -449,7 +447,7 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
                     bdep.MeshViewerEntry(
                         mesh=meshes.powerup,
                         texture=tex.powerup_punch,
-                        reflection=cubes.reflection_powerup,
+                        reflection=tex.reflection_powerup,
                     )
                 ]
             )
@@ -521,13 +519,13 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
                         texture=tex.powerup_punch,
                         transparent=True,
                         color=(1.0, 1.0, 1.0, 0.35),
-                        reflection=cubes.reflection_powerup,
+                        reflection=tex.reflection_powerup,
                         scale=(1.6, 1.6, 1.6),
                     ),
                     bdep.MeshViewerEntry(
                         mesh=meshes.bomb,
                         texture=tex.bomb_color,
-                        reflection=cubes.reflection_sharper,
+                        reflection=tex.reflection_sharper,
                         reflection_scale=(1.8, 1.8, 1.8),
                     ),
                 ]
@@ -538,7 +536,7 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
                     bdep.MeshViewerEntry(
                         mesh=meshes.powerup,
                         texture=tex.powerup_punch,
-                        reflection=cubes.reflection_powerup,
+                        reflection=tex.reflection_powerup,
                     )
                 ],
                 bounds_scale=2.0,
@@ -549,7 +547,7 @@ def _look_depiction(case: _Case) -> bdep.MeshViewerDepiction:
                     bdep.MeshViewerEntry(
                         mesh=meshes.powerup,
                         texture=tex.powerup_punch,
-                        reflection=cubes.reflection_powerup,
+                        reflection=tex.reflection_powerup,
                     )
                 ],
                 background_color=(0.08, 0.1, 0.25),
@@ -577,9 +575,9 @@ def _depiction(case: _Case) -> bdep.Depiction | None:
         wire_digest,
     )
     from bacommon.assetpackage import ApverNum
-    from bauiv1 import _classicassets
+    from bauiv1lib import _classicassets
     from bauiv1lib.docui._resolve import package_asset_listing
-    from bascenev1 import _classiccharacterassets
+    from bascenev1lib.characterviewer import zoe_viewer_depiction
 
     meshes = _classicassets.meshes
     tex = _classicassets.textures
@@ -663,7 +661,7 @@ def _depiction(case: _Case) -> bdep.Depiction | None:
                 ]
             )
         case _Case.CHARACTER:
-            return _classiccharacterassets.characters.zoe.get_viewer_depiction()
+            return zoe_viewer_depiction()
         case (
             _Case.LOOK_POWERUP
             | _Case.LOOK_BOMBS

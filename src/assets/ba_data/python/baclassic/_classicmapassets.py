@@ -20,17 +20,13 @@ from typing import TYPE_CHECKING
 
 from bacommon.assetpackage import ApverNum
 
-from bascenev1._assetref import AssetGroup
+from bascenev1 import AssetGroup
 
 # a-0.baclassicmapassets.261023
 _ASSET_PACKAGE = ApverNum(897)
 
 if TYPE_CHECKING:
-    from bascenev1._assetref import (
-        CollisionMeshHandle,
-        MeshHandle,
-        TextureHandle,
-    )
+    from bascenev1 import CollisionMeshHandle, MeshHandle, TextureHandle
 
     class MeshesGroup:
         """

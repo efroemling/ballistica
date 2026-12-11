@@ -17,8 +17,8 @@ from bacommon.displayitem import (
     DisplayItemStyle,
     DepictionAssets,
 )
-from bauiv1 import _commonassets
-from bauiv1 import _classiccatalogassets
+from baclassic import _commonassets
+from baclassic import _classiccatalogassets
 
 if TYPE_CHECKING:
     import bacommon.docui.v2 as dui2
@@ -45,12 +45,12 @@ def depiction_assets() -> DepictionAssets:
         )
 
         _g_assets = DepictionAssets(
-            white=_commonassets.textures.white,
-            coin=_classiccatalogassets.textures.coin,
-            tickets=_classiccatalogassets.textures.tickets,
-            tickets_purple=_classiccatalogassets.textures.tickets_purple,
-            chest_icon=_classiccatalogassets.textures.chest_icon,
-            chest_icon_tint=_classiccatalogassets.textures.chest_icon_tint,
+            white=_commonassets.textures.white.ui(),
+            coin=_classiccatalogassets.textures.coin.ui(),
+            tickets=_classiccatalogassets.textures.tickets.ui(),
+            tickets_purple=_classiccatalogassets.textures.tickets_purple.ui(),
+            chest_icon=_classiccatalogassets.textures.chest_icon.ui(),
+            chest_icon_tint=_classiccatalogassets.textures.chest_icon_tint.ui(),
             chest_tints={
                 appearance: (info.tint, info.tint2, info.tint3)
                 for appearance, info in CHEST_APPEARANCE_DISPLAY_INFOS.items()

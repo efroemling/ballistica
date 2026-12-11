@@ -5,7 +5,7 @@
 from typing import TYPE_CHECKING
 
 import bauiv1 as bui
-from bauiv1 import _classicassets
+from bauiv1lib import _classicassets
 from bauiv1lib.settings.testing import TestingWindow
 
 if TYPE_CHECKING:

@@ -11,7 +11,8 @@ from enum import Enum
 
 import babase
 import bascenev1
-from bascenev1 import MusicType, _classicassets
+from bascenev1 import MusicType
+from baclassic import _classicassets
 
 if TYPE_CHECKING:
     from typing import Callable, Any

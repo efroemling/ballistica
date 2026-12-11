@@ -17,7 +17,8 @@ from these tables -- a mod's -- have no authored strings.
 
 from typing import TYPE_CHECKING
 
-from bascenev1 import _classicassets, _classiccatalogassets
+from baclassic import _classicassets
+from baclassic import _classiccatalogassets
 
 if TYPE_CHECKING:
     from collections.abc import Callable

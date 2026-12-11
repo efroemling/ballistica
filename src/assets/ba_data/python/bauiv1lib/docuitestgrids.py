@@ -82,7 +82,7 @@ def test_page_button_grids(
 
     :meta private:
     """
-    from bauiv1 import _classicassets
+    from bauiv1lib import _classicassets
     from bauiv1lib.docuitestlayouts import with_test_viewer
 
     tex = _classicassets.textures

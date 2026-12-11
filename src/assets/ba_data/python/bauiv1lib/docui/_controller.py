@@ -28,7 +28,7 @@ from bacommon.docui import (
 )
 from bacommon.docui.routes import PressSound
 import bauiv1 as bui
-from bauiv1 import _builtinassets
+from bauiv1lib import _builtinassets
 
 from bauiv1lib.docui import _bgrunner, _cache, _timing
 from bauiv1lib.docui._types import DocUILocalAction
@@ -491,7 +491,7 @@ class DocUIController:
         import bacommon.docui.v2 as dui2
         from bacommon.langstr import LangStrSpecValue
 
-        from bauiv1 import _commonassets
+        from bauiv1lib import _commonassets
 
         uiact = _commonassets.strings.actions
         uistat = _commonassets.strings.status
@@ -1177,7 +1177,7 @@ class DocUIController:
         if not window.locked:
             return False
         _builtinassets.audio.error.get().play()
-        from bauiv1 import _commonassets
+        from bauiv1lib import _commonassets
 
         bui.screenmessage(
             _commonassets.strings.status.page_refreshing_try_again,

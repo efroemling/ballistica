@@ -3,9 +3,10 @@
 """Bits of utility functionality related to co-op levels."""
 
 import bauiv1 as bui
-from bauiv1 import _builtinassets
-from bauiv1 import _commonassets, _classicassets
-from bauiv1 import _uiv1assets
+from bauiv1lib import _builtinassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _uiv1assets
 
 
 class CoopLevelLockedWindow(bui.Window):

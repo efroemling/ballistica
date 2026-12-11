@@ -5,7 +5,8 @@
 from typing import override
 
 import bascenev1 as bs
-from bascenev1 import _commonassets, _classicassets
+from bascenev1lib import _commonassets
+from bascenev1lib import _classicassets
 
 from bascenev1lib.actor.text import Text
 

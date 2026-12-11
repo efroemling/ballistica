@@ -4,6 +4,8 @@
 
 import bascenev1 as bs
 
+from bauiv1lib import _classicassets
+
 
 # FIXME: Could change this to be a classmethod of session types?
 class PlaylistTypeVars:
@@ -11,7 +13,6 @@ class PlaylistTypeVars:
 
     def __init__(self, sessiontype: type[bs.Session]):
         from bascenev1 import (
-            _classicassets,
             get_default_teams_playlist,
             get_default_free_for_all_playlist,
         )

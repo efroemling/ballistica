@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, override
 from dataclasses import dataclass
 
 import bascenev1 as bs
-from bascenev1 import _classicassets
+from bascenev1lib import _classicassets
 
 from bascenev1lib.actor.bomb import Bomb
 from bascenev1lib.actor.playerspaz import PlayerSpaz

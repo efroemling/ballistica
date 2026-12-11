@@ -5,7 +5,7 @@
 import weakref
 
 import bascenev1 as bs
-from bascenev1 import _classiccatalogassets
+from bascenev1lib import _classiccatalogassets
 
 
 class RespawnIcon:

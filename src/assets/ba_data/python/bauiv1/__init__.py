@@ -179,12 +179,15 @@ from _bauiv1 import (
     widget_by_id,
 )
 from bauiv1._assetref import (
+    AssetGroup,
+    CharacterGroup,
     texture_from_ref,
     mesh_from_ref,
     sound_from_ref,
     TextureHandle,
     MeshHandle,
     SoundHandle,
+    CubeMapTextureHandle,
     CharacterHandle,
 )
 from bauiv1._keyboard import Keyboard
@@ -230,11 +233,13 @@ __all__ = [
     'apptimer',
     'AppTimer',
     'asset_loads_allowed',
+    'AssetGroup',
     'balog',
     'BasicMainWindowState',
     'buttonwidget',
     'Call',
     'CallPartial',
+    'CharacterGroup',
     'CharacterHandle',
     'CallStrict',
     'DevConsoleButtonDef',
@@ -255,6 +260,7 @@ __all__ = [
     'commit_app_config',
     'containerwidget',
     'CloudSubscription',
+    'CubeMapTextureHandle',
     'ContextRef',
     'debugrectwidget',
     'device_haptics_supported',

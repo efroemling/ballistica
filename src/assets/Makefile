@@ -250,10 +250,18 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/baclassic/_appsubsystem.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_baseassetdefaults.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_benchmark.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_builtinassets.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_characterpreview.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_chest.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_classicassets.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_classiccatalogassets.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_classiccharacterassets.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_classiccharacterassets2.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_classicmapassets.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_classicuiassets.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_clienteffect.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_cloudprofiles.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_commonassets.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_controlpermission.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_displayitem.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_hooks.py \
@@ -269,11 +277,14 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/baclassic/_input.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_music.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_net.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_scenev1assets.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_servermode.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_store.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_tips.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_touchcontrolassets.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_tournament.py \
   $(BUILD_DIR)/ba_data/python/baclassic/_uiassetdefaults.py \
+  $(BUILD_DIR)/ba_data/python/baclassic/_uiv1assets.py \
   $(BUILD_DIR)/ba_data/python/baclassic/macmusicapp.py \
   $(BUILD_DIR)/ba_data/python/baclassic/osmusic.py \
   $(BUILD_DIR)/ba_data/python/baenv.py \
@@ -282,13 +293,16 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/baplus/_appsubsystem.py \
   $(BUILD_DIR)/ba_data/python/baplus/_automationhelpers.py \
   $(BUILD_DIR)/ba_data/python/baplus/_automationsession.py \
+  $(BUILD_DIR)/ba_data/python/baplus/_builtinassets.py \
   $(BUILD_DIR)/ba_data/python/baplus/_cloud.py \
+  $(BUILD_DIR)/ba_data/python/baplus/_commonassets.py \
   $(BUILD_DIR)/ba_data/python/baplus/_consolesession.py \
   $(BUILD_DIR)/ba_data/python/baplus/_hooks.py \
   $(BUILD_DIR)/ba_data/python/baremote/__init__.py \
   $(BUILD_DIR)/ba_data/python/baremote/_appmode.py \
   $(BUILD_DIR)/ba_data/python/baremote/_appsubsystem.py \
   $(BUILD_DIR)/ba_data/python/baremote/_client.py \
+  $(BUILD_DIR)/ba_data/python/baremote/_touchcontrolassets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/__init__.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_activity.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_activitytypes.py \
@@ -302,8 +316,6 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/bascenev1/_classicassets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_classiccatalogassets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_classiccharacterassets.py \
-  $(BUILD_DIR)/ba_data/python/bascenev1/_classiccharacterassets2.py \
-  $(BUILD_DIR)/ba_data/python/bascenev1/_classicmapassets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_collision.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_commonassets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_coopgame.py \
@@ -343,6 +355,14 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/bascenev1/_teamgame.py \
   $(BUILD_DIR)/ba_data/python/bascenev1/_uiv1assets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1lib/__init__.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_builtinassets.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_classicassets.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_classiccatalogassets.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_classiccharacterassets.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_classiccharacterassets2.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_classicmapassets.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_commonassets.py \
+  $(BUILD_DIR)/ba_data/python/bascenev1lib/_uiv1assets.py \
   $(BUILD_DIR)/ba_data/python/bascenev1lib/activity/__init__.py \
   $(BUILD_DIR)/ba_data/python/bascenev1lib/activity/coopjoin.py \
   $(BUILD_DIR)/ba_data/python/bascenev1lib/activity/coopscore.py \
@@ -431,10 +451,7 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/bauiv1/_classicassets.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/_classiccatalogassets.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/_classiccharacterassets.py \
-  $(BUILD_DIR)/ba_data/python/bauiv1/_classiccharacterassets2.py \
-  $(BUILD_DIR)/ba_data/python/bauiv1/_classicuiassets.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/_commonassets.py \
-  $(BUILD_DIR)/ba_data/python/bauiv1/_docuiv2testassets.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/_generated/__init__.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/_generated/ui_asset_set.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/_hooks.py \
@@ -445,6 +462,14 @@ SCRIPT_TARGETS_PY_PUBLIC = \
   $(BUILD_DIR)/ba_data/python/bauiv1/_window.py \
   $(BUILD_DIR)/ba_data/python/bauiv1/onscreenkeyboard.py \
   $(BUILD_DIR)/ba_data/python/bauiv1lib/__init__.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_builtinassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_classicassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_classiccatalogassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_classiccharacterassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_classicuiassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_commonassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_docuiv2testassets.py \
+  $(BUILD_DIR)/ba_data/python/bauiv1lib/_uiv1assets.py \
   $(BUILD_DIR)/ba_data/python/bauiv1lib/account/__init__.py \
   $(BUILD_DIR)/ba_data/python/bauiv1lib/account/page.py \
   $(BUILD_DIR)/ba_data/python/bauiv1lib/account/settings.py \

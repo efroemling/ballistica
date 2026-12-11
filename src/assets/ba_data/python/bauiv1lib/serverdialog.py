@@ -9,8 +9,8 @@ from typing import Annotated
 from efro.dataclassio import ioprepped, IOAttrs
 
 import bauiv1 as bui
-from bauiv1 import _commonassets
-from bauiv1 import _builtinassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _builtinassets
 
 
 @ioprepped

@@ -8,10 +8,7 @@ import _baremote
 import babase
 from babase import AppMode, AppIntentDefault
 
-# The touch controls' art comes from the classic package for now (see
-# _make_base_asset_set).
-from bauiv1 import _classicassets
-
+from baremote import _touchcontrolassets
 from baremote._client import RemoteClient
 
 if TYPE_CHECKING:
@@ -83,11 +80,9 @@ def _make_base_asset_set() -> babase.BaseAssetSet:
     """Build the art we supply for base's draws: the touch controls.
 
     Everything else stays at its engine placeholder (we draw no scenes).
-    This borrows classic's touch-control art; a lean remote app would
-    want it in a small package of its own.
     """
-    tex = _classicassets.textures
-    msh = _classicassets.meshes
+    tex = _touchcontrolassets.textures
+    msh = _touchcontrolassets.meshes
     assets = babase.BaseAssetSet()
     assets.action_buttons = tex.action_buttons
     assets.touch_arrows = tex.touch_arrows

@@ -399,7 +399,8 @@ class CloudSubsystem(babase.AppSubsystem):
 
         self._update_available_notice_pending = False
 
-        from babase import _builtinassets, _commonassets
+        from baplus import _builtinassets
+        from baplus import _commonassets
 
         notice = _builtinassets.strings.ui.update_available
 

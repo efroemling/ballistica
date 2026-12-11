@@ -29,8 +29,10 @@ from bacommon.docui.routes import (
 )
 import bascenev1 as bs
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets, _classiccatalogassets
-from bauiv1 import _uiv1assets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classiccatalogassets
+from bauiv1lib import _uiv1assets
 from bauiv1lib.docui import TypedDocUIController
 
 if TYPE_CHECKING:

@@ -24,7 +24,7 @@ from bacommon.docui.routes import (
     family_members,
 )
 import bauiv1 as bui
-from bauiv1 import _classicassets
+from bauiv1lib import _classicassets
 from bauiv1lib.docui import TypedDocUIController, WindowOptions
 
 if TYPE_CHECKING:

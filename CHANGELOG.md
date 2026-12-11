@@ -1,4 +1,4 @@
-### 1.8.11 (build 23104, api 9, 2026-12-01)
+### 1.8.11 (build 23106, api 9, 2026-12-11)
 - At small ui-scale, doc-ui window titles now grow to fill the space
   between the toolbar's meters (sized for the full toolbar, so they
   don't change as toolbar configurations do), and they are a bit
@@ -17,6 +17,10 @@
 - Fixed a crash some Android (Google Play) devices hit at launch in
   builds 23102-23103: the ad consent check now starts after the game's
   window is up instead of while it is being created.
+- Updated Android's oboe audio library to 1.11.2 and patched OpenAL
+  Soft's oboe backend (backporting an upstream fix) to close audio
+  streams properly, which should fix a rare crash when audio output is
+  disconnected or rerouted (headphones, Bluetooth, etc.).
 
 ### 1.8.10 (build 23098, api 9, 2026-11-24)
 - Fixed an error (and no cheer sound) when a tournament result message

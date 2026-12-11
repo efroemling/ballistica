@@ -5,7 +5,9 @@
 from typing import TYPE_CHECKING, override
 
 import bascenev1 as bs
-from bascenev1 import _commonassets, _builtinassets, _classicassets
+from bascenev1lib import _commonassets
+from bascenev1lib import _builtinassets
+from bascenev1lib import _classicassets
 
 if TYPE_CHECKING:
     from typing import Any, Sequence

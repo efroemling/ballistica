@@ -8,18 +8,16 @@ from typing import cast, override, TYPE_CHECKING
 
 from bacommon.text import has_visible_chars
 
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classicuiassets
+from bauiv1lib import _classiccatalogassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.colorpicker import ColorPicker
 from bauiv1lib.characterpicker import CharacterPickerDelegate
 from bauiv1lib.iconpicker import IconPickerDelegate
 from bauiv1lib.connectivity import wait_for_connectivity
 import bauiv1 as bui
-from bauiv1 import (
-    _commonassets,
-    _classicassets,
-    _classicuiassets,
-    _classiccatalogassets,
-)
-from bauiv1 import _builtinassets
 import bascenev1 as bs
 
 if TYPE_CHECKING:

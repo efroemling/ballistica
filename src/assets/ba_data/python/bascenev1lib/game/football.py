@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, override
 
 import babase
 import bascenev1 as bs
-from bascenev1 import _classicassets
+from bascenev1lib import _classicassets
 
 from bascenev1lib.actor.bomb import TNTSpawner
 from bascenev1lib.actor.playerspaz import PlayerSpaz

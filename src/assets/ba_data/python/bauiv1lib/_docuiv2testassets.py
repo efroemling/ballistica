@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 
 from bacommon.assetpackage import ApverNum
 
-from bauiv1._assetref import AssetGroup
+from bauiv1 import AssetGroup
 
 from babase import LangStrDir
 
@@ -22,7 +22,7 @@ from babase import LangStrDir
 _ASSET_PACKAGE = ApverNum(1249)
 
 if TYPE_CHECKING:
-    from bauiv1._assetref import TextureHandle
+    from bauiv1 import TextureHandle
     from babase import LangStr
 
     class StringsCloudGroup:

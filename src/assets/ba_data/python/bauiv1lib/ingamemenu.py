@@ -7,8 +7,8 @@ import logging
 
 import bacommon.hostui as hui
 import bauiv1 as bui
-from bauiv1 import _classicassets
 import bascenev1 as bs
+from bauiv1lib import _classicassets
 from bauiv1lib.hostdocui import show_host_docui_window, button_label
 
 if TYPE_CHECKING:

@@ -8,7 +8,8 @@ from bacommon.assetspec import TextureSpec
 from bacommon.assetpackage import ApverNum
 import babase
 import bascenev1 as bs
-from bascenev1 import _classiccharacterassets, _classiccharacterassets2
+from bascenev1lib import _classiccharacterassets
+from bascenev1lib import _classiccharacterassets2
 
 if TYPE_CHECKING:
     from typing import Literal

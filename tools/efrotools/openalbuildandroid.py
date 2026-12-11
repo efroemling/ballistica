@@ -30,9 +30,10 @@ logging through our ``alcSetCustomAndroidLogger`` hook; add a
 record the audio api (AAudio or OpenSL ES) each opened Oboe stream actually
 got, readable via ``alcGetCustomAndroidOboeAudioApi`` (Oboe drops to OpenSL
 on its own when AAudio is missing or fails, and callers need to know);
-disable Oboe's open-a-test-stream probe; and demote OpenAL Soft 1.25.2's
-``-Werror=function-effects`` to a warning (it trips its own code under newer
-clang -- same patch the Apple build applies).
+disable Oboe's open-a-test-stream probe; backport upstream's fix for
+closing Oboe streams on reset and backend destruction; and demote OpenAL
+Soft 1.25.2's ``-Werror=function-effects`` to a warning (it trips its own
+code under newer clang -- same patch the Apple build applies).
 """
 
 import os
@@ -45,9 +46,13 @@ from efro.error import CleanError
 
 # Source versions. Fetched as github release tarballs (see module docstring re:
 # why, not clones). Prior OpenAL pins: 1.23.1 / 1.24.2 / 1.24.3 / 1.25.1 (+
-# assorted commit SHAs); prior Oboe: 1.9.3 / 1.9.4-ish / 1.10.0.
+# assorted commit SHAs); prior Oboe: 1.9.3 / 1.9.4-ish / 1.10.0 / 1.11.0.
+# (1.11.2 fixes use-after-frees around unclosed streams and helper-thread
+# callbacks that 1.11.0 had; see google/oboe#2444 / #2446.)
+# NOTE: bumping OPENAL_SOFT_TAG off 1.25.2 deliberately fails the build
+# until _backport_oboe_stream_closure (below) is removed or re-checked.
 OPENAL_SOFT_TAG = '1.25.2'
-OBOE_TAG = '1.11.0'
+OBOE_TAG = '1.11.2'
 OPENAL_SOFT_TARBALL = (
     'https://github.com/kcat/openal-soft/archive/refs/tags/'
     f'{OPENAL_SOFT_TAG}.tar.gz'
@@ -144,6 +149,80 @@ def _fetch_tarball(url: str, dest: str) -> None:
     shutil.rmtree(tmp)
 
 
+def _backport_oboe_stream_closure(txt: str) -> str:
+    """Patch OpenAL Soft's ``alc/backends/oboe.cpp`` source text.
+
+    Backport of upstream OpenAL Soft c86ec9ea5 ("Fix Oboe stream closure
+    after shared_ptr migration", post-1.25.2; drop this when
+    ``OPENAL_SOFT_TAG`` includes it): close the old playback stream
+    before ``reset()`` replaces it, and close streams in the backend
+    destructors. 1.25.2 does neither, which leaves an open AAudio stream
+    calling into a replaced or freed backend; field crashes in Oboe's
+    error thread after an output disconnect (Crashlytics c845da89) match
+    that. (Upstream also closes the probe stream in ``open()``; we
+    disable that probe, so there's nothing to close.)
+
+    REMOVE THIS BACKPORT when upgrading OpenAL Soft; both checks below
+    fail the build to force that.
+    """
+    from efrotools.util import replace_exact
+
+    # Force a look at this backport on any OpenAL Soft bump. Any release
+    # after 1.25.2 should include upstream's fix, making this redundant.
+    if OPENAL_SOFT_TAG != '1.25.2':
+        raise CleanError(
+            f'OPENAL_SOFT_TAG is now {OPENAL_SOFT_TAG!r}; the Oboe'
+            ' stream-closure backport (_backport_oboe_stream_closure in'
+            ' efrotools/openalbuildandroid.py) targets 1.25.2. Remove it'
+            ' if the new source includes upstream commit c86ec9ea5 (look'
+            ' for ~OboePlayback() in alc/backends/oboe.cpp); otherwise'
+            ' update this check.'
+        )
+    # And catch sources that already have the fix whatever their tag.
+    if '~OboePlayback()' in txt:
+        raise CleanError(
+            'OpenAL Soft source already closes Oboe streams in'
+            ' ~OboePlayback() (upstream c86ec9ea5); remove'
+            ' _backport_oboe_stream_closure from'
+            ' efrotools/openalbuildandroid.py.'
+        )
+
+    for cls in ('OboePlayback', 'OboeCapture'):
+        ctor = (
+            f'    explicit {cls}(gsl::not_null<DeviceBase*> const'
+            ' device) : BackendBase{device} { }\n'
+        )
+        txt = replace_exact(txt, ctor, f'{ctor}    ~{cls}() override;\n')
+        anchor = f'auto {cls}::onAudioReady('
+        txt = replace_exact(
+            txt,
+            anchor,
+            (
+                f'{cls}::~{cls}()\n'
+                '{\n'
+                '    if(mStream)\n'
+                '        mStream->close();\n'
+                '}\n'
+                '\n'
+                f'{anchor}'
+            ),
+        )
+    return replace_exact(
+        txt,
+        'auto OboePlayback::reset() -> bool\n{\n',
+        (
+            'auto OboePlayback::reset() -> bool\n'
+            '{\n'
+            '    if(mStream)\n'
+            '    {\n'
+            '        mStream->close();\n'
+            '        mStream.reset();\n'
+            '    }\n'
+            '\n'
+        ),
+    )
+
+
 def build_openal(arch: str, mode: str) -> None:
     """Do the thing."""
     from efrotools.util import replace_exact
@@ -237,6 +316,8 @@ def build_openal(arch: str, mode: str) -> None:
                 '    //         oboe::convertToText(result)};\n'
             ),
         )
+        txt = _backport_oboe_stream_closure(txt)
+
         # Add our fallback option.
         if opensl_fallback_option:
             txt = replace_exact(
@@ -430,26 +511,6 @@ def build_openal(arch: str, mode: str) -> None:
     )
     with open(fpath, 'w', encoding='utf-8') as outfile:
         outfile.write(txt)
-
-    # Let's modify the try/catch around api calls so that we can catch
-    # and inspect exceptions thrown by them instead of it just resulting
-    # in an insta-terminate.
-    #
-    # UPDATE: This seems to be gone in latest release.
-    if bool(False):
-        fpath = f'{builddir}/core/except.h'
-        with open(fpath, encoding='utf-8') as infile:
-            txt = infile.read()
-        txt = replace_exact(
-            txt,
-            '#define END_API_FUNC catch(...) { std::terminate(); }\n',
-            '#define END_API_FUNC\n',
-        )
-        txt = replace_exact(
-            txt, '#define START_API_FUNC try\n', '#define START_API_FUNC\n'
-        )
-        with open(fpath, 'w', encoding='utf-8') as outfile:
-            outfile.write(txt)
 
     android_platform = 23
 

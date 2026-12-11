@@ -210,7 +210,7 @@ class ServerController:
         # Safe up-call: the featureset is fully imported by the time
         # this runs; the cycle pylint sees is structural only.
         # pylint: disable-next=cyclic-import
-        from bascenev1 import _classicassets
+        from baclassic import _classicassets
 
         if self._executing_shutdown:
             return

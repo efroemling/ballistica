@@ -5,7 +5,7 @@
 from typing import TYPE_CHECKING, override
 
 import bauiv1 as bui
-from bauiv1 import _commonassets
+from bauiv1lib import _commonassets
 
 from bauiv1lib.popup import PopupWindow
 from bauiv1lib.docui._layout import popup_scale

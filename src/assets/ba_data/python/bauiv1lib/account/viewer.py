@@ -7,7 +7,9 @@ import logging
 
 import bauiv1 as bui
 from bascenev1lib.actor import spazappearance
-from bauiv1 import _commonassets, _classicassets, _classiccatalogassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classiccatalogassets
 
 from bauiv1lib.popup import PopupWindow, PopupMenuWindow
 

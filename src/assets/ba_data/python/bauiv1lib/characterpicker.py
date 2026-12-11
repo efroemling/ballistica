@@ -5,9 +5,10 @@
 import math
 from typing import TYPE_CHECKING, override
 
+from bauiv1lib import _classicuiassets
+from bauiv1lib import _classiccatalogassets
 from bauiv1lib.popup import PopupWindow
 import bauiv1 as bui
-from bauiv1 import _classicuiassets, _classiccatalogassets
 
 if TYPE_CHECKING:
     from typing import Any, Sequence

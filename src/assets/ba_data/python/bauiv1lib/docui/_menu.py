@@ -7,7 +7,7 @@ import weakref
 
 import bacommon.docui.v2 as dui2
 import bauiv1 as bui
-from bauiv1 import _builtinassets
+from bauiv1lib import _builtinassets
 
 from bauiv1lib.popup import PopupMenuWindow
 from bauiv1lib.docui._layout import popup_scale

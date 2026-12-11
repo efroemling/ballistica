@@ -6,10 +6,11 @@ import time
 from typing import TYPE_CHECKING, override
 
 from efro.util import strict_partial
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.sendinfo import SendInfoWindowLegacyModal
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
-from bauiv1 import _builtinassets
 
 if TYPE_CHECKING:
     from typing import Any, Callable

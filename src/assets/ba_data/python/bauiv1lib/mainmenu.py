@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, override
 import logging
 
 import bauiv1 as bui
-from bauiv1 import _classicassets
-from bauiv1 import _uiv1assets
+from bauiv1lib import _classicassets
+from bauiv1lib import _uiv1assets
 import bascenev1 as bs
 
 if TYPE_CHECKING:

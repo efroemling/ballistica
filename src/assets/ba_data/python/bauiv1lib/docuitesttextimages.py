@@ -71,7 +71,8 @@ def test_page_text_images(
     route: bacommon.docui.routes.docuitest.TextImages,
 ) -> bacommon.docui.v2.Response:
     """Testing text with images fixed to its ends."""
-    from bauiv1 import _classiccatalogassets, _docuiv2testassets
+    from bauiv1lib import _classiccatalogassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
     debug = route.debug

@@ -20,7 +20,9 @@ from bacommon.langstr import LangStrSpec, LangStrSpecValue
 
 import babase
 import bascenev1
-from bascenev1 import _classicassets, _commonassets, _classiccatalogassets
+from baclassic import _classicassets
+from baclassic import _commonassets
+from baclassic import _classiccatalogassets
 
 if TYPE_CHECKING:
     from typing import Sequence

@@ -16,7 +16,7 @@ def test_page_2() -> bacommon.docui.v2.Response:
     """More testing (v2 mirror of the v1 '/test2' page)."""
     import bacommon.docui.v2 as dui2
 
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
 
@@ -57,7 +57,7 @@ def test_page_long() -> bacommon.docui.v2.Response:
     """Testing a page that takes a bit of time to load (v2 mirror)."""
     import bacommon.docui.v2 as dui2
 
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
 
@@ -93,7 +93,7 @@ def test_page_timed_actions(
     """Testing timed actions (v2 mirror of '/timedactions')."""
     import bacommon.docui.v2 as dui2
 
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
 
@@ -136,7 +136,7 @@ def test_page_empty() -> bacommon.docui.v2.Response:
     """An empty page (v2 mirror of '/emptypage')."""
     import bacommon.docui.v2 as dui2
 
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
 
     return dui2.Response(
         page=dui2.Page(

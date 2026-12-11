@@ -31,21 +31,21 @@ if TYPE_CHECKING:
     import bacommon.assetspec
     import bacommon.docui.v2
     import bacommon.docui.routes.docuitest
-    from bauiv1 import _classiccharacterassets
+    from bauiv1lib import _classiccharacterassets
 
 
 def _characters() -> _classiccharacterassets.CharactersGroup:
     """The classic characters, as the ui wrapper gives them."""
-    from bauiv1 import _classiccharacterassets
+    from bauiv1lib import _classiccharacterassets
 
     return _classiccharacterassets.characters
 
 
 def _zoe_viewer() -> bdep.CharacterViewerDepiction:
-    """A live viewer of Zoe (only the scene wrapper carries spazzes)."""
-    from bascenev1 import _classiccharacterassets
+    """A live viewer of Zoe (only scene wrappers carry spazzes)."""
+    from bascenev1lib.characterviewer import zoe_viewer_depiction
 
-    return _classiccharacterassets.characters.zoe.get_viewer_depiction()
+    return zoe_viewer_depiction()
 
 
 def _name(text: str) -> bdep.NameDepiction:
@@ -273,11 +273,9 @@ def test_page_depictions(
     route: bacommon.docui.routes.docuitest.Depictions,
 ) -> bacommon.docui.v2.Response:
     """Testing depictions."""
-    from bauiv1 import (
-        _classiccatalogassets,
-        _commonassets,
-        _docuiv2testassets,
-    )
+    from bauiv1lib import _classiccatalogassets
+    from bauiv1lib import _commonassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
     debug = route.debug

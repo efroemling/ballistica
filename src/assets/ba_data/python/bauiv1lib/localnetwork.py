@@ -11,7 +11,8 @@ from enum import Enum
 from typing import TYPE_CHECKING, assert_never
 
 import bauiv1 as bui
-from bauiv1 import _classicassets, _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _commonassets
 
 if TYPE_CHECKING:
     from typing import Callable

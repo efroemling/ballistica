@@ -27,7 +27,8 @@ from bacommon.docui.routes import (
 from bacommon.langstr import LangStrSpecValue
 from bacommon.locale import LocaleResolved, Locale, language_picker_label
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
 from bauiv1lib.docui import TypedDocUIController
 
 if TYPE_CHECKING:

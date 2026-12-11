@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, override
 from efro.util import strip_exception_tracebacks
 
 import bauiv1 as bui
-from bauiv1 import _classicassets
+from bauiv1lib import _classicassets
 
 from bauiv1lib.utils import get_screen_margins
 

@@ -7,8 +7,9 @@ from typing import TYPE_CHECKING, override
 
 from bacommon.locale import LocaleResolved
 import bascenev1 as bs
-from bascenev1 import _classicassets, _classiccatalogassets
-from bascenev1 import _uiv1assets
+from bascenev1lib import _classicassets
+from bascenev1lib import _classiccatalogassets
+from bascenev1lib import _uiv1assets
 import bauiv1 as bui
 
 if TYPE_CHECKING:

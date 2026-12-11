@@ -61,19 +61,18 @@ class AccountV1Subsystem:
 
         (internal)
         """
-        from babase import _commonassets
-
         # Safe up-call: the featureset is fully imported by the time
         # this runs; the cycle pylint sees is structural only.
         # pylint: disable-next=cyclic-import
-        from bascenev1 import _classicassets
-        from bauiv1 import _classicuiassets
+        from baclassic import _commonassets
+        from baclassic import _classicassets
+        from baclassic import _classicuiassets
 
         babase.screenmessage(
             _classicuiassets.strings.economy.received_tickets(count=count),
             color=(0, 1, 0),
         )
-        _commonassets.audio.cash_register.get().play()
+        _commonassets.audio.cash_register.simple().get().play()
 
     def cache_league_rank_data(self, data: Any) -> None:
         """(internal)"""
@@ -271,7 +270,7 @@ class AccountV1Subsystem:
         # Safe up-call: the featureset is fully imported by the time
         # this runs; the cycle pylint sees is structural only.
         # pylint: disable-next=cyclic-import
-        from bascenev1 import _builtinassets
+        from baclassic import _builtinassets
 
         cur_time = babase.apptime()
         if (
@@ -293,7 +292,7 @@ class AccountV1Subsystem:
         # Safe up-call: the featureset is fully imported by the time
         # this runs; the cycle pylint sees is structural only.
         # pylint: disable-next=cyclic-import
-        from bascenev1 import _classicassets
+        from baclassic import _classicassets
 
         plus = babase.app.plus
         if plus is None:
@@ -324,7 +323,8 @@ class AccountV1Subsystem:
         # Safe up-call: the featureset is fully imported by the time
         # this runs; the cycle pylint sees is structural only.
         # pylint: disable-next=cyclic-import
-        from bascenev1 import _builtinassets, _classicassets
+        from baclassic import _builtinassets
+        from baclassic import _classicassets
 
         plus = babase.app.plus
         if plus is None:

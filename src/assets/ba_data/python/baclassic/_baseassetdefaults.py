@@ -3,9 +3,13 @@
 """The base asset set classic hands to the engine."""
 
 import babase
-from bascenev1 import _commonassets
-from bascenev1 import _classicassets, _classiccatalogassets, _uiv1assets
-from bascenev1 import _classiccharacterassets
+from baclassic import _commonassets
+from baclassic import _classicassets
+from baclassic import _classiccatalogassets
+from baclassic import _uiv1assets
+from baclassic import _classiccharacterassets
+
+from baclassic import _touchcontrolassets
 
 
 def make_base_asset_set() -> babase.BaseAssetSet:
@@ -53,17 +57,20 @@ def make_base_asset_set() -> babase.BaseAssetSet:
     assets.light = tex.light
     assets.light_soft = tex.light_soft
 
-    # Touch controls.
-    assets.action_buttons = tex.action_buttons
-    assets.touch_arrows = tex.touch_arrows
-    assets.touch_arrows_actions = tex.touch_arrows_actions
-    assets.arrow = tex.arrow
-    assets.action_button_bottom = msh.action_button_bottom
-    assets.action_button_left = msh.action_button_left
-    assets.action_button_right = msh.action_button_right
-    assets.action_button_top = msh.action_button_top
-    assets.arrow_back = msh.arrow_back
-    assets.arrow_front = msh.arrow_front
+    # Touch controls (their own small package, shared with other
+    # app-modes that show them).
+    tctex = _touchcontrolassets.textures
+    tcmsh = _touchcontrolassets.meshes
+    assets.action_buttons = tctex.action_buttons
+    assets.touch_arrows = tctex.touch_arrows
+    assets.touch_arrows_actions = tctex.touch_arrows_actions
+    assets.arrow = tctex.arrow
+    assets.action_button_bottom = tcmsh.action_button_bottom
+    assets.action_button_left = tcmsh.action_button_left
+    assets.action_button_right = tcmsh.action_button_right
+    assets.action_button_top = tcmsh.action_button_top
+    assets.arrow_back = tcmsh.arrow_back
+    assets.arrow_front = tcmsh.arrow_front
 
     # Jingles. cork_pop's art is ours now; gun_cocking's wav lives in
     # the common package and we simply point our slot at it there.

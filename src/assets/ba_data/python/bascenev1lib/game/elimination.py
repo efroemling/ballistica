@@ -10,7 +10,8 @@ import logging
 from typing import TYPE_CHECKING, override
 
 import bascenev1 as bs
-from bascenev1 import _classicassets, _classiccatalogassets
+from bascenev1lib import _classicassets
+from bascenev1lib import _classiccatalogassets
 
 from bascenev1lib.actor.spazfactory import SpazFactory
 from bascenev1lib.actor.scoreboard import Scoreboard

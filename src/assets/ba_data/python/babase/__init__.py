@@ -156,6 +156,7 @@ from babase._asset_packages import (
     asset_package_string_count,
 )
 from babase._assetref import (
+    AssetGroup,
     SimpleSoundHandle,
     getsimplesound,
     simple_sound_from_ref,
@@ -345,6 +346,7 @@ __all__ = [
     'asset_loads_allowed',
     'assetmanagerlog',
     'audiolog',
+    'AssetGroup',
     'AssetSubsystem',
     'AssetResolveError',
     'atexit',

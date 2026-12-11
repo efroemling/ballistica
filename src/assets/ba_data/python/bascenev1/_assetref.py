@@ -250,6 +250,12 @@ class AssetGroup:
     ``if TYPE_CHECKING:`` shadow, so callers never type-check through this
     class. Mirrors :class:`bauiv1._assetref.AssetGroup` but its leaves load
     scene assets.
+
+    Exported from the package only so that generated wrapper
+    modules bundled in other packages can import it; not something
+    to construct by hand.
+
+    :meta private:
     """
 
     __slots__ = ('_apvernum', '_node', '_prefix')
@@ -384,6 +390,12 @@ class CharacterGroup:
     Attribute access yields a :class:`CharacterHandle`, or another
     group for a subdirectory; all real type information lives in the
     wrapper's ``if TYPE_CHECKING:`` shadow.
+
+    Exported from the package only so that generated wrapper
+    modules bundled in other packages can import it; not something
+    to construct by hand.
+
+    :meta private:
     """
 
     __slots__ = ('_apvernum', '_data', '_prefix')

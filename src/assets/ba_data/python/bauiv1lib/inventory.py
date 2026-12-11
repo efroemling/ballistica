@@ -14,14 +14,12 @@ from bacommon.assetpackage import ApverNum
 from bacommon.langstr import LangStrSpecValue
 import bauiv1 as bui
 from bascenev1lib.actor import spazappearance
-from bauiv1 import _builtinassets
-from bauiv1 import (
-    _classicassets,
-    _commonassets,
-    _uiv1assets,
-    _classicuiassets,
-    _classiccatalogassets,
-)
+from bauiv1lib import _builtinassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _uiv1assets
+from bauiv1lib import _classicuiassets
+from bauiv1lib import _classiccatalogassets
 
 from bauiv1lib.docui import TypedDocUIController
 

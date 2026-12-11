@@ -48,7 +48,7 @@ def test_page_display_items(
     # page is being authored.
     from baclassic import display_item_decorations
 
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
 

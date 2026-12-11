@@ -13,9 +13,10 @@ from efro.util import strict_partial, strip_exception_tracebacks
 from bacommon.logging import ClientLoggerName
 
 import bauiv1
-from bauiv1 import _builtinassets, _commonassets
 
 import _baclassic
+from baclassic import _builtinassets
+from baclassic import _commonassets
 
 if TYPE_CHECKING:
     from bacommon.assetpackage import ApverNum
@@ -319,13 +320,13 @@ def _run_effects(
                 # support. Make some noise if it happens.
                 logging.error('Got unrecognized bacommon.classic.Sound.')
             elif effect.sound is scls.CASH_REGISTER:
-                sound = _commonassets.audio.cash_register
+                sound = _commonassets.audio.cash_register.ui()
             elif effect.sound is scls.ERROR:
-                sound = _builtinassets.audio.error
+                sound = _builtinassets.audio.error.ui()
             elif effect.sound is scls.POWER_DOWN:
-                sound = _commonassets.audio.powerdown01
+                sound = _commonassets.audio.powerdown01.ui()
             elif effect.sound is scls.GUN_COCKING:
-                sound = _commonassets.audio.gun_cocking
+                sound = _commonassets.audio.gun_cocking.ui()
             else:
                 assert_never(effect.sound)
             if sound is not None:

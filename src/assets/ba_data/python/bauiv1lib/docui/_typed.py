@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, cast, override, final
 from efro.util import strip_exception_tracebacks
 from efro.error import CleanError
 import bauiv1 as bui
-from bauiv1 import _builtinassets
+from bauiv1lib import _builtinassets
 
 from bauiv1lib.docui._controller import DocUIController
 

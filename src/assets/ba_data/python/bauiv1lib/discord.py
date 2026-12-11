@@ -3,7 +3,8 @@
 """UI functionality for the Discord window."""
 
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
 
 
 class DiscordWindow(bui.Window):

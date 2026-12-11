@@ -7,10 +7,11 @@ from typing import TYPE_CHECKING, override, assert_never
 from bacommon.langstr import LangStrSpecValue
 import bacommon.docui.routes.docuitest as rt
 import bauiv1 as bui
-from bauiv1 import _commonassets
-from bauiv1 import _uiv1assets, _classiccatalogassets
-from bauiv1 import _classiccharacterassets
-from bauiv1 import _classicassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _uiv1assets
+from bauiv1lib import _classiccatalogassets
+from bauiv1lib import _classiccharacterassets
+from bauiv1lib import _classicassets
 
 from bauiv1lib.docui import DocUIWindow, TypedDocUIController
 
@@ -261,7 +262,7 @@ def _test_v2_page_root(
     import bacommon.clienteffect as clfx
     import bacommon.docui.v2 as dui2
 
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
     from bauiv1lib.docuitestlayouts import (
         layout_picker_rows,
         layout_test_decos,

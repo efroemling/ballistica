@@ -11,10 +11,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast, override
 
 from bacommon.analytics import ClassicAnalyticsEvent
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.gather import GatherTab
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
-from bauiv1 import _builtinassets
 import bascenev1 as bs
 
 if TYPE_CHECKING:

@@ -8,7 +8,7 @@ from efro.dataclassio import dataclass_to_json
 import bacommon.docui.v2 as dui2
 
 import bauiv1 as bui
-from bauiv1 import _classiccatalogassets
+from bauiv1lib import _classiccatalogassets
 
 from bauiv1lib.docui._panes import scroll_widget_rect
 

@@ -13,7 +13,7 @@ from bacommon.classic import (
     CHEST_APPEARANCE_COLOR_DEFAULT,
     chest_tint3,
 )
-from bascenev1 import _classiccatalogassets
+from baclassic import _classiccatalogassets
 
 if TYPE_CHECKING:
     import bascenev1

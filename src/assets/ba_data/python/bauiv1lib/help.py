@@ -7,8 +7,9 @@ from typing import override
 import random
 
 import bauiv1 as bui
-from bauiv1 import _classicassets, _classiccharacterassets
-from bauiv1 import _builtinassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classiccharacterassets
+from bauiv1lib import _builtinassets
 
 from bauiv1lib.utils import get_screen_margins
 

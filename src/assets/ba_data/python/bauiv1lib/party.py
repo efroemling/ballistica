@@ -13,9 +13,10 @@ import bacommon.hostui as hui
 from bacommon.hostui import HOST_UI_MIN_BUILD
 from bacommon.langstr import LangStrSpecValue
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
-from bauiv1 import _builtinassets
 import bascenev1 as bs
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.popup import PopupMenuWindow
 from bauiv1lib.hostdocui import (
     show_host_docui_page,

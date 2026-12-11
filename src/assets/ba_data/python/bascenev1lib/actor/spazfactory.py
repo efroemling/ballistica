@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import bascenev1 as bs
 
-from bascenev1 import _classicassets
+from bascenev1lib import _classicassets
 
 from bascenev1lib.actor import spazappearance
 from bascenev1lib.gameutils import SharedObjects

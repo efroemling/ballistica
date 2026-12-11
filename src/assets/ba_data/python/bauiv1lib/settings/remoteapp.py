@@ -5,7 +5,8 @@
 from typing import override
 
 import bauiv1 as bui
-from bauiv1 import _classicassets, _builtinassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 
 _ctlstrs = _classicassets.strings.settings.controllers
 

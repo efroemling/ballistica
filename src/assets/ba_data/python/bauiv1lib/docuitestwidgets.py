@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, assert_never
 
 from bacommon.langstr import LangStrSpecValue
 import bacommon.docui.v2 as dui2
-from bauiv1 import _commonassets
+from bauiv1lib import _commonassets
 
 from bauiv1lib.docuitestbuttonrows import (
     fill_and_fixed_rows,
@@ -102,7 +102,7 @@ def _map_button(
     action: bacommon.docui.v2.Action, scale: float = 1.0
 ) -> bacommon.docui.v2.Button:
     """A button showing a map preview, for button control row demos."""
-    from bauiv1 import _classiccatalogassets as assets
+    from bauiv1lib import _classiccatalogassets as assets
 
     # A regular button with the preview laid over it, so it still reads
     # as a button (and greys like one when disabled).

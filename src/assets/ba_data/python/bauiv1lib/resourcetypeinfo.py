@@ -4,10 +4,11 @@
 
 from typing import override, TYPE_CHECKING, assert_never
 
+from bauiv1lib import _classicassets
+from bauiv1lib import _classiccatalogassets
 from bauiv1lib.popup import PopupWindow
 from bauiv1lib.docui._layout import scale_like_windows
 import bauiv1 as bui
-from bauiv1 import _classicassets, _classiccatalogassets
 
 if TYPE_CHECKING:
     from typing import Literal

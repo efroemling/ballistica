@@ -60,6 +60,7 @@ other. Track-switching is an explicit, deliberate operation.
 import re
 import enum
 import time
+import uuid
 import subprocess
 import concurrent.futures
 from dataclasses import dataclass
@@ -67,7 +68,7 @@ from typing import TYPE_CHECKING
 
 from efro.error import CleanError
 from efro.terminal import Clr
-from batools.version import get_current_api_version
+from batools.version import get_current_api_version, get_current_version
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -1351,7 +1352,27 @@ def _resolve_account_id(projroot: Path, account_or_tag: str) -> str:
     return info.id
 
 
-def _fetch_wrapper(projroot: Path, apverid: str, wrapper_type: str) -> str:
+def _wrapper_wants_public_imports(file_path: Path, wrapper_type: str) -> bool:
+    """Whether a wrapper at this path needs the public-imports form.
+
+    A wrapper sitting in its own featureset's package (a ``bauiv1``
+    wrapper under ``bauiv1/``) reaches that package's runtime through
+    its private submodules, since a package may not import its own
+    top level. One bundled anywhere else may only import public
+    names, so it asks the server for that form instead.
+    ``file_path`` is relative to the project root.
+    """
+    rel = file_path.relative_to('src/assets/ba_data/python')
+    return rel.parts[0] != wrapper_type
+
+
+def _fetch_wrapper(
+    projroot: Path,
+    apverid: str,
+    wrapper_type: str,
+    *,
+    public_imports: bool = False,
+) -> str:
     """Fetch a freshly-generated wrapper module from master.
 
     Uses ``bacloud assetpackage wrapper``, which authenticates with
@@ -1369,7 +1390,12 @@ def _fetch_wrapper(projroot: Path, apverid: str, wrapper_type: str) -> str:
     # concurrently (do_update's parallel batch), and two packages can
     # share a wrapper_type (e.g. a bauiv1 wrapper each).
     apverid_slug = re.sub(r'[^A-Za-z0-9]+', '_', apverid)
-    out_rel = f'build/tmp/assetpins_wrapper_{wrapper_type}_{apverid_slug}.py'
+    # ...and on a random tag: once packages bundle their own copies,
+    # several wrappers of one package and type get fetched at once.
+    out_rel = (
+        f'build/tmp/assetpins_wrapper_{wrapper_type}_{apverid_slug}'
+        f'_{uuid.uuid4().hex[:8]}.py'
+    )
     out_path = projroot / out_rel
     result = subprocess.run(
         [
@@ -1379,6 +1405,12 @@ def _fetch_wrapper(projroot: Path, apverid: str, wrapper_type: str) -> str:
             apverid,
             wrapper_type,
             out_rel,
+            *(['--public-imports'] if public_imports else []),
+            # Generate for this tree, not for the engine build the
+            # server checks mods against (its default, which trails
+            # us): newer builds get newer wrapper features.
+            '--target-build',
+            str(get_current_version(str(projroot))[1]),
         ],
         cwd=projroot,
         capture_output=True,
@@ -1481,7 +1513,14 @@ def _compute_wrapper_write(
     from bacommon.metascan import get_source_api_requirement
 
     assert pin.wrapper_type is not None
-    content = _fetch_wrapper(projroot, new_apverid, pin.wrapper_type)
+    content = _fetch_wrapper(
+        projroot,
+        new_apverid,
+        pin.wrapper_type,
+        public_imports=_wrapper_wants_public_imports(
+            pin.file_path, pin.wrapper_type
+        ),
+    )
     # The server stamps wrappers with its notion of the current
     # client api version (so they load as standalone mods-dir
     # modules); make sure that matches ours. A mismatch means the

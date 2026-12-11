@@ -7,9 +7,10 @@
 from typing import TYPE_CHECKING, override
 
 import bascenev1 as bs
-from bascenev1 import _classicassets, _classicmapassets
-from bauiv1 import _classiccatalogassets as uicatalogassets
 
+from bascenev1lib import _classicassets
+from bascenev1lib import _classiccatalogassets
+from bascenev1lib import _classicmapassets
 from bascenev1lib.gameutils import SharedObjects
 
 if TYPE_CHECKING:
@@ -58,7 +59,7 @@ class HockeyStadium(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.hockey_stadium_preview
+        return _classiccatalogassets.textures.hockey_stadium_preview
 
     @override
     @classmethod
@@ -157,7 +158,7 @@ class FootballStadium(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.football_stadium_preview
+        return _classiccatalogassets.textures.football_stadium_preview
 
     @override
     @classmethod
@@ -232,7 +233,7 @@ class Bridgit(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.bridgit_preview
+        return _classiccatalogassets.textures.bridgit_preview
 
     @override
     @classmethod
@@ -353,7 +354,7 @@ class BigG(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.big_g_preview
+        return _classiccatalogassets.textures.big_g_preview
 
     @override
     @classmethod
@@ -465,7 +466,7 @@ class Roundabout(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.roundabout_preview
+        return _classiccatalogassets.textures.roundabout_preview
 
     @override
     @classmethod
@@ -582,7 +583,7 @@ class MonkeyFace(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.monkey_face_preview
+        return _classiccatalogassets.textures.monkey_face_preview
 
     @override
     @classmethod
@@ -705,7 +706,7 @@ class ZigZag(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.zigzag_preview
+        return _classiccatalogassets.textures.zigzag_preview
 
     @override
     @classmethod
@@ -819,7 +820,7 @@ class ThePad(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.the_pad_preview
+        return _classiccatalogassets.textures.the_pad_preview
 
     @override
     @classmethod
@@ -937,7 +938,7 @@ class DoomShroom(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.doom_shroom_preview
+        return _classiccatalogassets.textures.doom_shroom_preview
 
     @override
     @classmethod
@@ -1040,7 +1041,7 @@ class LakeFrigid(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.lake_frigid_preview
+        return _classiccatalogassets.textures.lake_frigid_preview
 
     @override
     @classmethod
@@ -1135,7 +1136,7 @@ class TipTop(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.tip_top_preview
+        return _classiccatalogassets.textures.tip_top_preview
 
     @override
     @classmethod
@@ -1219,7 +1220,7 @@ class CragCastle(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.crag_castle_preview
+        return _classiccatalogassets.textures.crag_castle_preview
 
     @override
     @classmethod
@@ -1321,7 +1322,7 @@ class TowerD(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.tower_d_preview
+        return _classiccatalogassets.textures.tower_d_preview
 
     @override
     @classmethod
@@ -1459,7 +1460,7 @@ class HappyThoughts(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.always_land_preview
+        return _classiccatalogassets.textures.always_land_preview
 
     @override
     @classmethod
@@ -1578,7 +1579,7 @@ class StepRightUp(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.step_right_up_preview
+        return _classiccatalogassets.textures.step_right_up_preview
 
     @override
     @classmethod
@@ -1667,7 +1668,7 @@ class Courtyard(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.courtyard_preview
+        return _classiccatalogassets.textures.courtyard_preview
 
     @override
     @classmethod
@@ -1795,7 +1796,7 @@ class Rampage(bs.Map):
     @override
     @classmethod
     def get_preview_texture_spec(cls) -> TextureSpec:
-        return uicatalogassets.textures.rampage_preview
+        return _classiccatalogassets.textures.rampage_preview
 
     @override
     @classmethod

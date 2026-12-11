@@ -6,11 +6,11 @@ from typing import override, assert_never, TYPE_CHECKING
 
 import bacommon.docui.routes.classicstore as sroutes
 
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.docui import TypedDocUIController
 
 import bauiv1 as bui
-from bauiv1 import _classicassets
-from bauiv1 import _builtinassets
 
 if TYPE_CHECKING:
     import bacommon.docui.v2

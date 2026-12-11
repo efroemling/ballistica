@@ -40,7 +40,7 @@ def test_page_nine_patch(
     route: bacommon.docui.routes.docuitest.NinePatch,
 ) -> bacommon.docui.v2.Response:
     """Testing 9-patch images."""
-    from bauiv1 import _docuiv2testassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
     ttex = _docuiv2testassets.textures
@@ -96,7 +96,7 @@ def test_page_nine_patch(
 
     def _bounds_check(size: tuple[float, float]) -> dui2.Button:
         """An opaque white 9-patch: exactly as big as its debug box."""
-        from bauiv1 import _commonassets
+        from bauiv1lib import _commonassets
 
         width, height = size
         return dui2.Button(

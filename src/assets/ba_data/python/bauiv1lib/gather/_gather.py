@@ -7,11 +7,11 @@ import logging
 from enum import Enum
 from typing import override
 
+from bauiv1lib import _classicassets
+from bauiv1lib import _uiv1assets
 from bauiv1lib.tabs import TabRow
 from bauiv1lib.utils import get_screen_margins
 import bauiv1 as bui
-from bauiv1 import _classicassets
-from bauiv1 import _uiv1assets
 
 
 class GatherTab:

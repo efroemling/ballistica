@@ -9,8 +9,9 @@ from typing import TYPE_CHECKING
 import bacommon.classic
 
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicuiassets
-from bauiv1 import _builtinassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicuiassets
+from bauiv1lib import _builtinassets
 
 if TYPE_CHECKING:
     from typing import Any

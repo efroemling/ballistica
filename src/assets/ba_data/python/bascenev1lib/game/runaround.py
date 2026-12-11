@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, cast, Sequence, override
 
 import bascenev1 as bs
-from bascenev1 import _commonassets
-from bascenev1 import _classicassets
+from bascenev1lib import _commonassets
+from bascenev1lib import _classicassets
 
 from bascenev1lib.actor.popuptext import PopupText
 from bascenev1lib.actor.bomb import TNTSpawner

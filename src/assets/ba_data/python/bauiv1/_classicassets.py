@@ -1,7 +1,7 @@
 # Released under the MIT License. See LICENSE for details.
 #
 # Auto-generated; do not edit by hand.
-"""Asset-package wrapper for ``a-0.baclassicassets.261130`` (bauiv1).
+"""Asset-package wrapper for ``a-0.baclassicassets.261211`` (bauiv1).
 
 All assets for classic bombsquad that have no narrower home. Character bodies
 live in BaClassicCharacterAssets, map geometry in BaClassicMapAssets, and the
@@ -9,7 +9,7 @@ names/icons/previews menus and the store present in BaClassicCatalogAssets.
 """
 
 # ba_meta require api 9
-# ba_meta require asset-package 1591
+# ba_meta require asset-package 1829
 
 # pylint: disable=useless-suppression
 # pylint: disable=too-many-lines
@@ -23,12 +23,17 @@ from bauiv1._assetref import AssetGroup
 
 from babase import LangStrDir
 
-# a-0.baclassicassets.261130
-_ASSET_PACKAGE = ApverNum(1591)
+# a-0.baclassicassets.261211
+_ASSET_PACKAGE = ApverNum(1829)
 
 if TYPE_CHECKING:
     import datetime
-    from bauiv1._assetref import MeshHandle, SoundHandle, TextureHandle
+    from bauiv1._assetref import (
+        CubeMapTextureHandle,
+        MeshHandle,
+        SoundHandle,
+        TextureHandle,
+    )
     from babase import LangStr
 
     class AudioGroup:
@@ -176,13 +181,7 @@ if TYPE_CHECKING:
         """
 
         achievement_outline: MeshHandle
-        action_button_bottom: MeshHandle
-        action_button_left: MeshHandle
-        action_button_right: MeshHandle
-        action_button_top: MeshHandle
         angry_computer_transparent: MeshHandle
-        arrow_back: MeshHandle
-        arrow_front: MeshHandle
         bomb: MeshHandle
         bomb_sticky: MeshHandle
         boxing_glove: MeshHandle
@@ -9904,11 +9903,9 @@ if TYPE_CHECKING:
         achievement_tnt: TextureHandle
         achievement_wall: TextureHandle
         achievements_icon: TextureHandle
-        action_buttons: TextureHandle
         advanced_icon: TextureHandle
         ali_splash: TextureHandle
         analog_stick: TextureHandle
-        arrow: TextureHandle
         audio_icon: TextureHandle
         bar: TextureHandle
         bg: TextureHandle
@@ -10006,6 +10003,12 @@ if TYPE_CHECKING:
         powerup_speed: TextureHandle
         powerup_sticky_bombs: TextureHandle
         puck_color: TextureHandle
+        reflection_char: CubeMapTextureHandle
+        reflection_powerup: CubeMapTextureHandle
+        reflection_sharp: CubeMapTextureHandle
+        reflection_sharper: CubeMapTextureHandle
+        reflection_sharpest: CubeMapTextureHandle
+        reflection_soft: CubeMapTextureHandle
         replay_icon: TextureHandle
         right_button: TextureHandle
         settings_icon: TextureHandle
@@ -10025,8 +10028,6 @@ if TYPE_CHECKING:
         tokens2: TextureHandle
         tokens3: TextureHandle
         tokens4: TextureHandle
-        touch_arrows: TextureHandle
-        touch_arrows_actions: TextureHandle
         trees_color: TextureHandle
         trophy: TextureHandle
         up_button: TextureHandle
@@ -10037,10 +10038,9 @@ if TYPE_CHECKING:
     #: list in source.
     audio: AudioGroup
 
-    #: The ``meshes`` group - 54 assets (``achievement_outline``,
-    #: ``action_button_bottom``, ``action_button_left``,
-    #: ``action_button_right``, ``action_button_top``, and 49 more). Full list
-    #: in source.
+    #: The ``meshes`` group - 48 assets (``achievement_outline``,
+    #: ``angry_computer_transparent``, ``bomb``, ``bomb_sticky``,
+    #: ``boxing_glove``, and 43 more). Full list in source.
     meshes: MeshesGroup
 
     #: The ``strings`` group - 1041 strings (``account``, ``achievements``,
@@ -10048,9 +10048,9 @@ if TYPE_CHECKING:
     #: source.
     strings: StringsGroup
 
-    #: The ``textures`` group - 152 assets (``achievement_boxer``,
+    #: The ``textures`` group - 154 assets (``achievement_boxer``,
     #: ``achievement_cross_hair``, ``achievement_dual_wielding``,
-    #: ``achievement_empty``, ``achievement_flawless_victory``, and 147 more).
+    #: ``achievement_empty``, ``achievement_flawless_victory``, and 149 more).
     #: Full list in source.
     textures: TexturesGroup
 
@@ -10184,13 +10184,7 @@ _TREE = {
     },
     'meshes': {
         'achievement_outline': 'm',
-        'action_button_bottom': 'm',
-        'action_button_left': 'm',
-        'action_button_right': 'm',
-        'action_button_top': 'm',
         'angry_computer_transparent': 'm',
-        'arrow_back': 'm',
-        'arrow_front': 'm',
         'bomb': 'm',
         'bomb_sticky': 'm',
         'boxing_glove': 'm',
@@ -11486,11 +11480,9 @@ _TREE = {
         'achievement_tnt': 't',
         'achievement_wall': 't',
         'achievements_icon': 't',
-        'action_buttons': 't',
         'advanced_icon': 't',
         'ali_splash': 't',
         'analog_stick': 't',
-        'arrow': 't',
         'audio_icon': 't',
         'bar': 't',
         'bg': 't',
@@ -11588,6 +11580,12 @@ _TREE = {
         'powerup_speed': 't',
         'powerup_sticky_bombs': 't',
         'puck_color': 't',
+        'reflection_char': 'ct',
+        'reflection_powerup': 'ct',
+        'reflection_sharp': 'ct',
+        'reflection_sharper': 'ct',
+        'reflection_sharpest': 'ct',
+        'reflection_soft': 'ct',
         'replay_icon': 't',
         'right_button': 't',
         'settings_icon': 't',
@@ -11607,8 +11605,6 @@ _TREE = {
         'tokens2': 't',
         'tokens3': 't',
         'tokens4': 't',
-        'touch_arrows': 't',
-        'touch_arrows_actions': 't',
         'trees_color': 't',
         'trophy': 't',
         'up_button': 't',

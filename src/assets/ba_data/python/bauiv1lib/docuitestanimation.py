@@ -63,7 +63,7 @@ def _effects() -> list[clfx.Effect]:
 
 def test_page_animation() -> bacommon.docui.v2.Response:
     """Testing keyframe animation of decorations."""
-    from bauiv1 import _commonassets
+    from bauiv1lib import _commonassets
 
     effects = _effects()
     return dui2.Response(

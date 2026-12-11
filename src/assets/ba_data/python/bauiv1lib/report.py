@@ -3,7 +3,7 @@
 """UI related to reporting bad behavior/etc."""
 
 import bauiv1 as bui
-from bauiv1 import _classicassets
+from bauiv1lib import _classicassets
 
 
 class ReportPlayerWindow(bui.Window):

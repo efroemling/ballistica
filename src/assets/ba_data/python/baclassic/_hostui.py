@@ -26,7 +26,7 @@ import bacommon.docui.routes.classichost as hroutes
 
 import babase
 import bascenev1
-from bascenev1 import _classicassets
+from baclassic import _classicassets
 
 from baclassic._hostuibutton import HostUIButton, button_to_wire
 from baclassic._hostuiparts import host_ui_text

@@ -12,10 +12,12 @@ from typing import TYPE_CHECKING, cast, override
 
 from bacommon.analytics import ClassicAnalyticsEvent
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets, _classicuiassets
-from bauiv1 import _builtinassets
 import bascenev1 as bs
 
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classicuiassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.gather import GatherTab
 from bauiv1lib.localnetwork import (
     WARNING_HEIGHT,

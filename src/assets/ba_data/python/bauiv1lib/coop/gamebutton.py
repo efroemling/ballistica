@@ -7,8 +7,8 @@ import weakref
 from typing import TYPE_CHECKING
 
 import bauiv1 as bui
-from bauiv1 import _classiccatalogassets
-from bauiv1 import _uiv1assets
+from bauiv1lib import _classiccatalogassets
+from bauiv1lib import _uiv1assets
 
 if TYPE_CHECKING:
     from bauiv1lib.coop.browser import CoopBrowserWindow

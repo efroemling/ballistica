@@ -3,7 +3,7 @@
 """UI functionality related to URLs."""
 
 import bauiv1 as bui
-from bauiv1 import _commonassets
+from bauiv1lib import _commonassets
 
 
 class ShowURLWindow(bui.Window):

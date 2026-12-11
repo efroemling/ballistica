@@ -18,7 +18,8 @@ from typing import TYPE_CHECKING
 
 import bacommon.docui.v2 as dui2
 import bauiv1 as bui
-from bauiv1 import _commonassets, _uiv1assets
+from bauiv1lib import _commonassets
+from bauiv1lib import _uiv1assets
 
 from bauiv1lib.docui._debugdraw import DebugDrawKind, wants_debug_draw
 from bauiv1lib.docui.prep._controlrows import ColumnRow, is_column_row

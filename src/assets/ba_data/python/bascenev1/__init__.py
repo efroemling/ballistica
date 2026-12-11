@@ -189,12 +189,15 @@ from bascenev1._generated.scene_asset_set import (
     set_scene_asset_set,
 )
 from bascenev1._assetref import (
+    AssetGroup,
+    CharacterGroup,
     texture_from_ref,
     texture_spec_from_ref,
     TextureHandle,
     MeshHandle,
     SoundHandle,
     CollisionMeshHandle,
+    CubeMapTextureHandle,
     CharacterHandle,
 )
 from bascenev1._actor import Actor
@@ -353,6 +356,7 @@ __all__ = [
     'set_scene_asset_set',
     'MeshHandle',
     'CollisionMeshHandle',
+    'CubeMapTextureHandle',
     'CharacterHandle',
     'animate',
     'animate_array',
@@ -368,6 +372,7 @@ __all__ = [
     'apptime',
     'apptimer',
     'AppTimer',
+    'AssetGroup',
     'basetime',
     'BaseTime',
     'basetimer',
@@ -382,6 +387,7 @@ __all__ = [
     'capture_game_controller_input',
     'capture_keyboard_input',
     'CelebrateMessage',
+    'CharacterGroup',
     'CharacterParts',
     'chatmessage',
     'ChoiceSetting',

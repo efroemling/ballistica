@@ -6,6 +6,9 @@ import logging
 from typing import TYPE_CHECKING
 
 from bacommon.classic import ClassicChestAppearance
+from baclassic import _classicassets
+from baclassic import _builtinassets
+from baclassic import _commonassets
 from baclassic import _achievementstrings
 from baclassic._chest import (
     CHEST_APPEARANCE_DISPLAY_INFOS,
@@ -13,9 +16,6 @@ from baclassic._chest import (
 )
 import babase
 import bascenev1
-from bascenev1 import _classicassets
-from bascenev1 import _builtinassets
-from bascenev1 import _commonassets
 
 if TYPE_CHECKING:
     import bauiv1

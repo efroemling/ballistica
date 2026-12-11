@@ -35,7 +35,8 @@ from bacommon.langstr import LangStrSpecValue
 
 import babase
 import bascenev1
-from bascenev1 import _commonassets, _classicassets
+from baclassic import _commonassets
+from baclassic import _classicassets
 
 from baclassic._hostuiparts import (
     host_ui_player_icon,

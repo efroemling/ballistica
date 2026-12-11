@@ -33,6 +33,7 @@ from bacommon.assetspec import (
     TextureSpec as _TextureSpec,
     MeshSpec as _MeshSpec,
     SoundSpec as _SoundSpec,
+    CubeMapTextureSpec as _CubeMapTextureSpec,
 )
 
 if TYPE_CHECKING:
@@ -113,6 +114,18 @@ class SoundHandle(_SoundSpec):
         return _bauiv1.apsoundget(self._apvernum, self._name)
 
 
+class CubeMapTextureHandle(_CubeMapTextureSpec):
+    """A cube-map texture reference (ui wrapper flavor).
+
+    Deliberately has no ``get()``: cube maps never surface as loaded
+    Python objects. The handle exists to be passed along, most
+    notably as a mesh viewer's reflection, whose native side reads
+    the reference and loads the engine asset itself.
+    """
+
+    __slots__ = ()
+
+
 #: A node in a wrapper's kind-code tree: each key is one path segment; a
 #: ``dict`` value is a subdirectory and a ``str`` value is a leaf asset
 #: whose string is its single-char kind code (see :func:`_make`).
@@ -128,6 +141,12 @@ class AssetGroup:
     ``if TYPE_CHECKING:`` shadow, so callers never type-check through this
     class. Mirrors :class:`bascenev1._assetref.AssetGroup`, differing only
     in what its leaves' ``get()`` loads (ui vs scene assets).
+
+    Exported from the package only so that generated wrapper
+    modules bundled in other packages can import it; not something
+    to construct by hand.
+
+    :meta private:
     """
 
     __slots__ = ('_apvernum', '_node', '_prefix')
@@ -139,9 +158,10 @@ class AssetGroup:
         self._node = node
         self._prefix = prefix
 
-    def __getattr__(
-        self, name: str
-    ) -> 'AssetGroup | TextureHandle | MeshHandle' ' | SoundHandle':
+    def __getattr__(self, name: str) -> (
+        'AssetGroup | TextureHandle | MeshHandle | SoundHandle'
+        ' | CubeMapTextureHandle'
+    ):
         try:
             child = self._node[name]
         except KeyError:
@@ -154,7 +174,7 @@ class AssetGroup:
 
 def _make(
     apvernum: ApverNum, path: str, kind: str
-) -> TextureHandle | MeshHandle | SoundHandle:
+) -> TextureHandle | MeshHandle | SoundHandle | CubeMapTextureHandle:
     """Build a single leaf reference by its single-char kind code."""
     if kind == 't':
         return TextureHandle(apvernum, path)
@@ -162,6 +182,8 @@ def _make(
         return MeshHandle(apvernum, path)
     if kind == 's':
         return SoundHandle(apvernum, path)
+    if kind == 'ct':
+        return CubeMapTextureHandle(apvernum, path)
     raise ValueError(f'Invalid asset-ref kind {kind!r} for {apvernum}:{path}.')
 
 
@@ -208,6 +230,12 @@ class CharacterGroup:
     Attribute access yields a :class:`CharacterHandle`, or another
     group for a subdirectory; all real type information lives in the
     wrapper's ``if TYPE_CHECKING:`` shadow.
+
+    Exported from the package only so that generated wrapper
+    modules bundled in other packages can import it; not something
+    to construct by hand.
+
+    :meta private:
     """
 
     __slots__ = ('_apvernum', '_data', '_prefix')

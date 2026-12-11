@@ -637,12 +637,14 @@ def check_asset_name_compat(self: ProjectUpdater) -> None:
         'classiccharacterassets': (
             pydir / 'bascenev1/_classiccharacterassets.py'
         ),
+        # Only classic uses these two, so only it bundles them.
         'classiccharacterassets2': (
-            pydir / 'bascenev1/_classiccharacterassets2.py'
+            pydir / 'baclassic/_classiccharacterassets2.py'
         ),
-        'classicmapassets': pydir / 'bascenev1/_classicmapassets.py',
+        'classicmapassets': pydir / 'baclassic/_classicmapassets.py',
         'bauiv1assets': pydir / 'bauiv1/_uiv1assets.py',
         'scenev1assets': pydir / 'bascenev1/_scenev1assets.py',
+        'touchcontrolassets': (pydir / 'baclassic/_touchcontrolassets.py'),
     }
     paths_for_key = {
         key: _wrapper_logical_paths(path)

@@ -4,9 +4,10 @@
 
 from typing import TYPE_CHECKING, override
 
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
 from bauiv1lib.popup import PopupWindow
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
 
 if TYPE_CHECKING:
     from typing import Any, Sequence

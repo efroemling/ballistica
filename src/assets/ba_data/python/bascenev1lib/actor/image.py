@@ -6,7 +6,7 @@ from enum import Enum
 from typing import TYPE_CHECKING, override
 
 import bascenev1 as bs
-from bascenev1 import _classiccatalogassets
+from bascenev1lib import _classiccatalogassets
 
 if TYPE_CHECKING:
     from typing import Any, Sequence

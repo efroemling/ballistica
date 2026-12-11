@@ -110,6 +110,12 @@ class AssetGroup:
     ``if TYPE_CHECKING:`` shadow, so callers never type-check through this
     class. Mirrors :class:`bauiv1._assetref.AssetGroup`, differing only in
     what its leaves' ``get()`` loads (a context-free ``SimpleSound``).
+
+    Exported from the package only so that generated wrapper
+    modules bundled in other packages can import it; not something
+    to construct by hand.
+
+    :meta private:
     """
 
     __slots__ = ('_apvernum', '_node', '_prefix')

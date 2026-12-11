@@ -10,9 +10,11 @@ from typing import TYPE_CHECKING, override
 
 from bacommon.analytics import ClassicAnalyticsEvent
 import bauiv1 as bui
-from bauiv1 import _builtinassets
-from bauiv1 import _commonassets, _classicassets, _classiccatalogassets
-from bauiv1 import _uiv1assets
+from bauiv1lib import _builtinassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classiccatalogassets
+from bauiv1lib import _uiv1assets
 
 from bauiv1lib.utils import TOOLBAR_SCROLL_FADE, get_screen_margins
 from bauiv1lib.league import league_display_name

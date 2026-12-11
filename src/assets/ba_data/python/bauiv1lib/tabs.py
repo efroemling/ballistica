@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import bauiv1 as bui
-from bauiv1 import _builtinassets
+from bauiv1lib import _builtinassets
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

@@ -20,13 +20,14 @@ from bacommon.net import (
     PrivateHostingConfig,
     PrivatePartyConnectResult,
 )
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.gather import GatherTab
 
 from bauiv1lib.gettokens import show_get_tokens_prompt
 import bascenev1 as bs
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets
-from bauiv1 import _builtinassets
 
 if TYPE_CHECKING:
     from typing import Any

@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 import bacommon.docui.v2 as dui2
 from bacommon.langstr import LangStrSpecValue
-from bauiv1 import _uiv1assets
+from bauiv1lib import _uiv1assets
 
 if TYPE_CHECKING:
     import bacommon.docui.routes.docuitest

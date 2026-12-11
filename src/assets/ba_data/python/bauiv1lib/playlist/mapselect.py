@@ -7,7 +7,9 @@ import logging
 from typing import TYPE_CHECKING, override
 
 import bauiv1 as bui
-from bauiv1 import _commonassets, _classicassets, _classiccatalogassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
+from bauiv1lib import _classiccatalogassets
 
 if TYPE_CHECKING:
     from typing import Any, Callable

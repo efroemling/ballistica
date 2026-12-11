@@ -12,11 +12,11 @@ from efro.util import strict_partial
 import bacommon.classic
 from bacommon.login import LoginType
 import bascenev1 as bs
-from bascenev1 import _builtinassets
-from bascenev1 import _commonassets, _classicassets
 import bauiv1 as bui
-from bauiv1 import _classicassets as uiclassicassets
 
+from bascenev1lib import _builtinassets
+from bascenev1lib import _commonassets
+from bascenev1lib import _classicassets
 from bascenev1lib.actor.text import Text
 from bascenev1lib.actor.zoomtext import ZoomText
 
@@ -48,10 +48,12 @@ class CoopScoreScreen(bs.Activity[bs.Player, bs.Team]):
         self.drum_roll_sound = _classicassets.audio.drum_roll.get()
         self.cymbal_sound = _classicassets.audio.cymbal.get()
 
-        self._replay_icon_texture = uiclassicassets.textures.replay_icon.get()
-        self._menu_icon_texture = uiclassicassets.textures.menu_icon.get()
+        self._replay_icon_texture = (
+            _classicassets.textures.replay_icon.ui().get()
+        )
+        self._menu_icon_texture = _classicassets.textures.menu_icon.ui().get()
         self._next_level_icon_texture = (
-            uiclassicassets.textures.next_level_icon.get()
+            _classicassets.textures.next_level_icon.ui().get()
         )
 
         self._campaign: bs.Campaign = settings['campaign']
@@ -77,17 +79,17 @@ class CoopScoreScreen(bs.Activity[bs.Player, bs.Team]):
 
         if game_center_active:
             self._game_service_icon_color = (1.0, 1.0, 1.0)
-            icon = uiclassicassets.textures.game_center_icon.get()
+            icon = _classicassets.textures.game_center_icon.ui().get()
             self._game_service_achievements_texture = icon
             self._game_service_leaderboards_texture = icon
             self._account_has_achievements = True
         elif gpgs_active:
             self._game_service_icon_color = (0.8, 1.0, 0.6)
             self._game_service_achievements_texture = (
-                uiclassicassets.textures.google_play_achievements_icon.get()
+                _classicassets.textures.google_play_achievements_icon.ui().get()
             )
             self._game_service_leaderboards_texture = (
-                uiclassicassets.textures.google_play_leaderboards_icon.get()
+                _classicassets.textures.google_play_leaderboards_icon.ui().get()
             )
             self._account_has_achievements = True
         else:

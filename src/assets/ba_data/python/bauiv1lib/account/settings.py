@@ -11,8 +11,9 @@ from bacommon.cloud import WebLocation
 from bacommon.login import LoginType
 import bacommon.cloud
 import bauiv1 as bui
-from bauiv1 import _builtinassets
-from bauiv1 import _commonassets, _classicassets
+from bauiv1lib import _builtinassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _classicassets
 
 from bauiv1lib.utils import apply_toolbar_scroll_fades, get_screen_margins
 from bauiv1lib.connectivity import wait_for_connectivity

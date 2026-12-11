@@ -4,7 +4,7 @@
 
 from typing import TYPE_CHECKING
 
-from bauiv1 import _classicassets
+from bauiv1lib import _classicassets
 
 if TYPE_CHECKING:
     import bauiv1 as bui

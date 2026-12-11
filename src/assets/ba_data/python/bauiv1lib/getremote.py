@@ -4,9 +4,10 @@
 
 from typing import override
 
+from bauiv1lib import _classicassets
+from bauiv1lib import _builtinassets
 from bauiv1lib.popup import PopupWindow
 import bauiv1 as bui
-from bauiv1 import _classicassets, _builtinassets
 
 
 class GetBSRemoteWindow(PopupWindow):

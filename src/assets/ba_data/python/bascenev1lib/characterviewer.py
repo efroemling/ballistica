@@ -7,10 +7,14 @@ from typing import TYPE_CHECKING, override
 
 import bascenev1 as bs
 import bauiv1 as bui
-from bascenev1 import _classicassets, _classicmapassets
+from bascenev1lib import _classicassets
+from bascenev1lib import _classicmapassets
+from bascenev1lib import _classiccharacterassets
 
 if TYPE_CHECKING:
     from typing import Any, Self
+
+    from bacommon.depiction import CharacterViewerDepiction
 
 #: Where to stand a spaz for it to start out at rest on our floor.
 STAND_HEIGHT = -0.58
@@ -55,6 +59,18 @@ _LOST_HEIGHT = -3.0
 
 #: How often our spaz's brain runs (seconds).
 _TICK_TIME = 0.1
+
+
+def zoe_viewer_depiction() -> CharacterViewerDepiction:
+    """A live viewer of Zoe, as depiction data.
+
+    For the doc-ui test pages, which are ui code and so bundle
+    ui-flavored wrappers; a viewer is built from spaz data, which
+    only scene-flavored wrappers carry.
+
+    :meta private:
+    """
+    return _classiccharacterassets.characters.zoe.get_viewer_depiction()
 
 
 class CharacterViewer(bui.Viewer):

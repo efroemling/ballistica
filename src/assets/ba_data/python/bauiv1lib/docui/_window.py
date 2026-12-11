@@ -6,7 +6,7 @@ import weakref
 from typing import TYPE_CHECKING, override
 
 import bauiv1 as bui
-from bauiv1 import _commonassets
+from bauiv1lib import _commonassets
 
 from bauiv1lib.docui._host import DocUIPageHost
 from bauiv1lib.docui._backbutton import back_button_geometry

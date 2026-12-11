@@ -40,7 +40,8 @@ from bacommon.langstr import LangStrSpecValue
 
 import babase
 import bascenev1
-from bascenev1 import _classicassets, _commonassets
+from baclassic import _classicassets
+from baclassic import _commonassets
 
 from baclassic._hostuikick import HostUIKickRequest
 from baclassic._hostuiparts import (

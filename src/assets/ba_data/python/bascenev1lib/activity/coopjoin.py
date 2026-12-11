@@ -5,7 +5,7 @@
 from typing import override
 
 import bascenev1 as bs
-from bascenev1 import _classicassets
+from bascenev1lib import _classicassets
 
 
 class CoopJoinActivity(bs.JoinActivity):

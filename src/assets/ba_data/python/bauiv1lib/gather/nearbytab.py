@@ -7,9 +7,9 @@ from typing import TYPE_CHECKING, override, assert_never
 
 from bacommon.analytics import ClassicAnalyticsEvent
 import bauiv1 as bui
-from bauiv1 import _classicassets
 import bascenev1 as bs
 
+from bauiv1lib import _classicassets
 from bauiv1lib.gather import GatherTab
 
 if TYPE_CHECKING:

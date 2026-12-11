@@ -27,8 +27,9 @@ class StoreSubsystem:
         """Return a display name for a store item."""
         # pylint: disable=cyclic-import
         # pylint: disable=too-many-return-statements
-        from bascenev1 import _classicassets, _classiccatalogassets
-        from bauiv1 import _classicuiassets
+        from baclassic import _classicassets
+        from baclassic import _classiccatalogassets
+        from baclassic import _classicuiassets
 
         item_info = self.get_store_item(item_name)
         if item_name.startswith('characters.'):

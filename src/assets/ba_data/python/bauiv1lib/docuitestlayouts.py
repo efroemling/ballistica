@@ -115,7 +115,8 @@ def layout_test_decos(debug: bool) -> list[bacommon.docui.v2.Decoration]:
 
     :meta private:
     """
-    from bauiv1 import _classicassets, _docuiv2testassets
+    from bauiv1lib import _classicassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
 
@@ -191,7 +192,7 @@ def with_test_viewer(
     viewer: bdep.Depiction | None = None
     side = dui2.ViewerSide.LEFT
     if viewer_side is not None:
-        from bauiv1 import _classicassets
+        from bauiv1lib import _classicassets
 
         viewer = bdep.MeshViewerDepiction(
             entries=[
@@ -673,7 +674,8 @@ def test_page_layout_fit(
 
 def test_page_bounds() -> bacommon.docui.v2.Response:
     """Button-style bounds tests (v2 mirror of '/boundstests')."""
-    from bauiv1 import _commonassets, _docuiv2testassets
+    from bauiv1lib import _commonassets
+    from bauiv1lib import _docuiv2testassets
 
     strs = _docuiv2testassets.strings
 

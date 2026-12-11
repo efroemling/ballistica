@@ -5,7 +5,7 @@
 from typing import TYPE_CHECKING
 
 import bauiv1 as bui
-from bauiv1 import _commonassets
+from bauiv1lib import _commonassets
 
 if TYPE_CHECKING:
     from typing import Callable

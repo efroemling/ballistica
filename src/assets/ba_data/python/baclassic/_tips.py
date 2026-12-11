@@ -7,7 +7,6 @@ These can be shown at opportune times such as between rounds."""
 from typing import TYPE_CHECKING
 
 import babase
-from babase import _builtinassets
 
 if TYPE_CHECKING:
     pass
@@ -22,11 +21,12 @@ def get_all_tips() -> list[babase.LangStr]:
     apply still depends on the platform.
     """
     # Safe up-call: bascenev1 is fully imported by the time a tip can
-    # be shown; the cycle pylint sees is structural only. (baclassic
-    # has no wrapper of its own -- its modules pull _classicassets from
-    # bascenev1, same as _achievement.py.)
+    # be shown; the cycle pylint sees is structural only.
     # pylint: disable-next=cyclic-import
-    from bascenev1 import _classicassets
+    from baclassic import _builtinassets
+
+    # pylint: disable-next=cyclic-import
+    from baclassic import _classicassets
 
     t = _classicassets.strings.tips
     app = babase.app

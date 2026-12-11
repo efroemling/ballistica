@@ -6,7 +6,8 @@ import weakref
 from typing import TYPE_CHECKING
 
 import bascenev1 as bs
-from bascenev1 import _classicassets, _uiv1assets
+from bascenev1lib import _classicassets
+from bascenev1lib import _uiv1assets
 
 if TYPE_CHECKING:
     from typing import Any, Sequence

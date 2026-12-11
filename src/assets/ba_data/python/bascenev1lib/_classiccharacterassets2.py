@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 from bacommon.assetpackage import ApverNum
 
-from bascenev1._assetref import AssetGroup, CharacterGroup
+from bascenev1 import AssetGroup, CharacterGroup
 
 from babase import LangStrDir
 
@@ -31,7 +31,7 @@ from babase import LangStrDir
 _ASSET_PACKAGE = ApverNum(1231)
 
 if TYPE_CHECKING:
-    from bascenev1._assetref import (
+    from bascenev1 import (
         CharacterHandle,
         MeshHandle,
         SoundHandle,

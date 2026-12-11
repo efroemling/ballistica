@@ -32,7 +32,7 @@ def test_page_live_times(
 ) -> bacommon.docui.v2.Response:
     """Testing time-varying text."""
     import babase
-    from bauiv1 import _builtinassets
+    from bauiv1lib import _builtinassets
 
     start = babase.utc_now_cloud()
 

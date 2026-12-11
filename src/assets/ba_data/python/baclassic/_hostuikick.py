@@ -34,7 +34,9 @@ import bacommon.docui.routes.classichost as hroutes
 
 import babase
 import bascenev1
-from bascenev1 import _builtinassets, _classicassets, _commonassets
+from baclassic import _builtinassets
+from baclassic import _classicassets
+from baclassic import _commonassets
 
 from baclassic._hostuibutton import HostUIButton
 from baclassic._hostuiparts import host_ui_text

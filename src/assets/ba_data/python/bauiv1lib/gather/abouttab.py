@@ -4,9 +4,9 @@
 
 from typing import TYPE_CHECKING, override
 
+from bauiv1lib import _classicassets
 from bauiv1lib.gather import GatherTab
 import bauiv1 as bui
-from bauiv1 import _classicassets
 
 if TYPE_CHECKING:
     from bauiv1lib.gather import GatherWindow

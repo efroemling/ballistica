@@ -16,21 +16,23 @@ import bacommon.depiction
 import babase
 from babase import AppMode, AppModeConfig
 import bauiv1 as bui
-from bauiv1 import _builtinassets
-from bauiv1 import _commonassets
-from bauiv1 import _classicassets
-from bauiv1 import _uiv1assets
-from bauiv1 import _classicuiassets
-from bauiv1 import _classiccatalogassets
+from baclassic import _builtinassets
+from baclassic import _commonassets
+from baclassic import _classicassets
+from baclassic import _uiv1assets
+from baclassic import _classiccatalogassets
+from baclassic import _classicuiassets
+from baclassic import _touchcontrolassets
+from baclassic import _scenev1assets
+from baclassic import _classiccharacterassets
+from baclassic import _classicmapassets
+from baclassic import _classiccharacterassets2
 from baclassic._uiassetdefaults import make_ui_asset_set
 from baclassic._baseassetdefaults import make_base_asset_set
 from bauiv1lib.connectivity import wait_for_connectivity
 
 import _baclassic
 import bascenev1
-from bascenev1 import _scenev1assets
-from bascenev1 import _classiccharacterassets, _classicmapassets
-from bascenev1 import _classiccharacterassets2
 
 if TYPE_CHECKING:
     from typing import Callable, Any, Literal, Iterable
@@ -191,6 +193,7 @@ class ClassicAppMode(AppMode):
                     _classiccharacterassets2._ASSET_PACKAGE
                 ),
                 'classicmapassets': _classicmapassets._ASSET_PACKAGE,
+                'touchcontrolassets': (_touchcontrolassets._ASSET_PACKAGE),
             }
         )
 
@@ -472,7 +475,7 @@ class ClassicAppMode(AppMode):
                 color=(0, 1, 0),
             )
             if bui.asset_loads_allowed():
-                _commonassets.audio.cash_register.get().play()
+                _commonassets.audio.cash_register.ui().get().play()
 
         else:
 
@@ -485,7 +488,7 @@ class ClassicAppMode(AppMode):
                 color=(0, 1, 0),
             )
             if bui.asset_loads_allowed():
-                _commonassets.audio.cash_register.get().play()
+                _commonassets.audio.cash_register.ui().get().play()
 
     def on_engine_will_reset(self) -> None:
         """Called just before classic resets the engine.
@@ -1054,7 +1057,7 @@ class ClassicAppMode(AppMode):
         plus = bui.app.plus
         if plus is None:
             bui.screenmessage('This requires plus.', color=(1, 0, 0))
-            _builtinassets.audio.error.get().play()
+            _builtinassets.audio.error.ui().get().play()
             return False
         if plus.accounts.primary is None:
             show_sign_in_prompt(origin_widget=origin_widget)
@@ -1217,7 +1220,7 @@ class ClassicAppMode(AppMode):
                 ' Open a menu or whatnot first.',
                 color=(1, 0, 0),
             )
-            _builtinassets.audio.error.get().play()
+            _builtinassets.audio.error.ui().get().play()
             return
 
         # Unintuitively, swish sounds come from buttons, not windows. And
@@ -1238,7 +1241,7 @@ class ClassicAppMode(AppMode):
                 ' Open a menu or whatnot first.',
                 color=(1, 0, 0),
             )
-            _builtinassets.audio.error.get().play()
+            _builtinassets.audio.error.ui().get().play()
             return
 
         bui.play_swish()

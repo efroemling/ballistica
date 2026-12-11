@@ -20,7 +20,9 @@ from bacommon.langstr import LangStrSpecValue
 from bacommon.text import SpecialChar
 import bacommon.depiction as bdep
 import bacommon.docui.v2 as dui2
-from bauiv1 import _builtinassets, _commonassets, _docuiv2testassets
+from bauiv1lib import _builtinassets
+from bauiv1lib import _commonassets
+from bauiv1lib import _docuiv2testassets
 
 if TYPE_CHECKING:
     # Any: the name payloads here are hand-built json dicts with mixed

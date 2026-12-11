@@ -69,7 +69,7 @@ def _crosshair(
     center: tuple[float, float], size: tuple[float, float]
 ) -> list[dui2.Decoration]:
     """Lines crossing at a point, spanning a size."""
-    from bauiv1 import _commonassets
+    from bauiv1lib import _commonassets
 
     return [
         dui2.Image(
