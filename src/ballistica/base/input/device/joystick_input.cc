@@ -1197,6 +1197,7 @@ void JoystickInput::ApplyAppConfig() {
   if (!cl) {
     g_core->logging->Log(LogName::kBaInput, LogLevel::kWarning,
                          "Classic not present; can't config joystick mapping.");
+    return;
   }
 
   // If we're a child, use our parent's id to search for config values and just
