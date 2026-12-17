@@ -21,6 +21,9 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --socket=pulseaudio
+  # OpenAL Soft prefers native PipeWire; without this it falls back to
+  # PulseAudio (pipewire-pulse), which gives degraded sound.
+  - --filesystem=xdg-run/pipewire-0:ro
   - --device=dri
   # Game controllers. Flatpaks older than 1.15.6 have no 'input' device
   # and get 'all' instead, so controllers work there too. (The
