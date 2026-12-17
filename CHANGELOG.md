@@ -21,6 +21,9 @@
   Soft's oboe backend (backporting an upstream fix) to close audio
   streams properly, which should fix a rare crash when audio output is
   disconnected or rerouted (headphones, Bluetooth, etc.).
+- The Flatpak build can now reach the PipeWire socket, so OpenAL Soft
+  uses its native PipeWire backend instead of falling back to
+  PulseAudio, which fixes degraded sound on PipeWire systems.
 
 ### 1.8.10 (build 23098, api 9, 2026-11-24)
 - Fixed an error (and no cheer sound) when a tournament result message

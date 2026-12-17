@@ -21,7 +21,7 @@ services:
     platform: ${PLATFORM}
     ports:
       - "${BS_PORT:-43210}:${BS_PORT:-43210}" # need to make this change according to config
-    
+
     environment:
       - DISPLAY=${DISPLAY}
       - PULSE_SERVER=unix:/run/user/1000/pulse/native
