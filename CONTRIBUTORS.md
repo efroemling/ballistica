@@ -91,3 +91,6 @@
 
 ### Maxwell (itsre3)
 - Bug fixes
+
+### akysil
+- Fixed seeking in 1.7 replays

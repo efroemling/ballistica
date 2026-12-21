@@ -39,19 +39,16 @@
 
 namespace ballistica::scene_v1 {
 
-SessionStream::SessionStream(HostSession* host_session, bool save_replay)
+SessionStream::SessionStream(HostSession* host_session, bool save_replay,
+                             std::optional<int> replay_protocol)
     : app_mode_{classic::ClassicAppMode::GetActiveOrThrow()},
       host_session_{host_session} {
-  protocol_ = app_mode_->host_protocol_version();
-  compact_ =
-      app_mode_->host_protocol_version() >= kProtocolVersionCompactStream;
+  protocol_ = replay_protocol.value_or(app_mode_->host_protocol_version());
+  compact_ = protocol_ >= kProtocolVersionCompactStream;
   reliable_corrections_ = getenv("BA_RELIABLE_CORRECTIONS") != nullptr;
-  merge_steps_ =
-      app_mode_->host_protocol_version() >= kProtocolVersionMergedStep;
-  fold_anim_curves_ =
-      app_mode_->host_protocol_version() >= kProtocolVersionAnimCurveCommand;
-  pack_node_creates_ =
-      app_mode_->host_protocol_version() >= kProtocolVersionPackedCommands;
+  merge_steps_ = protocol_ >= kProtocolVersionMergedStep;
+  fold_anim_curves_ = protocol_ >= kProtocolVersionAnimCurveCommand;
+  pack_node_creates_ = protocol_ >= kProtocolVersionPackedCommands;
   if (save_replay) {
     // Sanity check - we should only ever be writing one replay at once.
     if (g_scene_v1->replay_open) {
