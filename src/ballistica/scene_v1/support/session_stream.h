@@ -3,6 +3,7 @@
 #ifndef BALLISTICA_SCENE_V1_SUPPORT_SESSION_STREAM_H_
 #define BALLISTICA_SCENE_V1_SUPPORT_SESSION_STREAM_H_
 
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -26,7 +27,8 @@ auto IsPackableAttrCommand(uint8_t cmd) -> bool;
 // stream of messages that can be saved to file or sent over the network.
 class SessionStream : public Object, public ClientControllerInterface {
  public:
-  SessionStream(HostSession* host_session, bool save_replay);
+  SessionStream(HostSession* host_session, bool save_replay,
+                std::optional<int> replay_protocol = std::nullopt);
   ~SessionStream() override;
   void SetTime(millisecs_t t);
   void AddScene(Scene* s);
@@ -56,7 +58,7 @@ class SessionStream : public Object, public ClientControllerInterface {
   /// CommitFoldAnimCurve drops them and writes one kAddAnimCurve, and
   /// AbortFold replays them as they were (so a throw mid-animate leaves
   /// the stream exactly as the unfolded path would have).
-  /// The protocol we stream (the one we host).
+  /// The protocol we stream.
   auto protocol() const -> int { return protocol_; }
 
   auto CanFoldAnimCurve() const -> bool {
@@ -248,12 +250,11 @@ class SessionStream : public Object, public ClientControllerInterface {
   int64_t stats_shipped_bytes_{};
   int64_t stats_shipped_messages_{};
 
-  // The protocol we stream (the one we host; fixed at creation).
+  // The hosted protocol or, for seek snapshots, the replay protocol.
   int protocol_{};
 
   // Protocol 45+ framing: varint command lengths and zigzag-varint
-  // integers (see kProtocolVersionCompactStream). Fixed at creation
-  // from the protocol we host.
+  // integers (see kProtocolVersionCompactStream).
   bool compact_{};
   // kProtocolVersionMergedStep: SetTime folds a trailing scene-step
   // command into kStepSceneGraphAndTime. These track the last command

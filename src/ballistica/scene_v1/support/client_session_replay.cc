@@ -355,7 +355,7 @@ void ClientSessionReplay::FetchMessages() {
     if (!spool_failed_
         && base_time() >= (states_.empty() ? 0 : states_.back().base_time_)
                               + kReplayStateDumpIntervalMillisecs) {
-      SessionStream out(nullptr, false);
+      SessionStream out(nullptr, false, stream_protocol());
       DumpFullState(&out);
       std::vector<std::vector<uint8_t>> correction_messages;
       GetCorrectionMessages(false, &correction_messages);

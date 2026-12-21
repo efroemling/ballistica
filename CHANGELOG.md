@@ -1,3 +1,7 @@
+### Unreleased
+- Fixed an error that could close a replay or crash the game when
+  seeking backward or forward in a replay recorded in 1.7.
+
 ### 1.8.11 (build 23106, api 9, 2026-12-11)
 - At small ui-scale, doc-ui window titles now grow to fill the space
   between the toolbar's meters (sized for the full toolbar, so they
